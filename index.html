@@ -52,6 +52,8 @@ html{scroll-behavior:smooth}
 .skip-link{position:absolute;left:1rem;top:-4rem;z-index:1000;background:var(--navy);color:#fff;padding:.65rem 1.1rem;border-radius:8px;font-size:.85rem;font-weight:600;text-decoration:none;transition:top .2s ease}
 .skip-link:focus{top:1rem;outline:3px solid rgba(255,255,255,.6);outline-offset:2px}
 :focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+/* Títulos e zonas que recebem foco só por programa (tabindex=-1): sem contorno visível */
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}

@@ -8,7 +8,10 @@
 <meta name="theme-color" content="#002F55">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://inovholding.com/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate" hreflang="en" href="https://inovholding.com/">
+<link rel="alternate" hreflang="pt" href="https://inovholding.com/pt/">
+<link rel="alternate" hreflang="x-default" href="https://inovholding.com/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="INOV Holding">
 <meta property="og:title" content="INOV Holding | Intelligent Management, Sustainable Growth">
@@ -1582,7 +1585,9 @@ header.home.has-cover .hero-cover::after{
 
 <script>
 const PAGES = ['home', 'group', 'companies', 'advisory', 'sustainability', 'insights', 'careers', 'contact'];
-let LANG = 'en';
+// A língua vem do endereço: / é inglês, /pt/ é português (pt/index.html é gerado por gerar-pt.py).
+let LANG = document.documentElement.lang === 'pt' ? 'pt' : 'en';
+const PAGE_LANG = LANG;
 let currentPage = 'home';
 let currentArticle = null;
 let io;
@@ -1913,7 +1918,11 @@ document.addEventListener('click', function(ev){
   const tgl = ev.target.closest('#navToggle');
   if(tgl){ const open = navEl.classList.toggle('open'); navToggle.setAttribute('aria-expanded', open?'true':'false'); return; }
   const btn = ev.target.closest('.lang-toggle button');
-  if(btn){ LANG = btn.dataset.lang; render(); return; }
+  if(btn){
+    // Cada língua tem o seu endereço: trocar de língua muda de / para /pt/ (e vice-versa), mantendo a página.
+    if(btn.dataset.lang !== PAGE_LANG){ location.href = (btn.dataset.lang==='pt' ? '/pt/' : '/') + location.hash; return; }
+    LANG = btn.dataset.lang; render(); return;
+  }
   /* open a publication as its own article page */
   const pub = ev.target.closest('[data-pub]');
   if(pub){ ev.preventDefault(); closeMenu(); showPage('article/'+pub.getAttribute('data-pub')); return; }

@@ -165,6 +165,11 @@ h3{font-family:var(--head);font-weight:600;color:var(--navy);letter-spacing:-.01
 .topline .step{font-family:var(--head);font-size:.7rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--steel);display:block;margin-bottom:.8rem}
 .topline h3{font-size:1.25rem;margin-bottom:.6rem}
 .topline p{font-size:.9rem;color:var(--grey)}
+.partners .lead{max-width:46rem}
+.partners-grid{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:.75rem}
+.partner{background:var(--white);border:1px solid var(--line);aspect-ratio:2/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.partner img{width:100%;height:100%;object-fit:contain;display:block}
+@media(max-width:1100px){.partners-grid{grid-template-columns:repeat(3,1fr);gap:.6rem}}
 .topline .svc-list{list-style:none;margin:1rem 0 0;padding:0;border-top:1px solid var(--line)}
 .topline .svc-list li{font-size:.86rem;line-height:1.45;color:var(--mut);padding:.5rem 0;border-bottom:1px solid var(--line)}
 .programmes .grid-3 .topline{padding-top:1.1rem}
@@ -634,6 +639,37 @@ header.home.has-cover .hero-cover::after{
   <div style="text-align:center;margin-top:2.4rem"><a class="btn reveal" href="#companies">Meet the companies</a></div>
 </section>
 
+<section class="partners">
+  <p class="sec-label">Who We Work With</p>
+  <div class="reveal">
+    <h2>Who we <span class="lt">work with.</span></h2>
+    <p class="lead">Organisations that INOV Holding’s companies work with, from banking and insurance to energy, mineral resources, industry and services.</p>
+  </div>
+  <ul class="partners-grid reveal" aria-label="Organisations INOV Holding’s companies work with">
+    <li class="partner"><img src="/logos/bfa-ga.webp" alt="BFA Gestão de Activos" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/bfa-cm.webp" alt="BFA Capital Markets" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/bfa-pensoes.webp" alt="BFA Pensões" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/bci.webp" alt="BCI, Banco de Comércio e Indústria" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/keve.webp" alt="Banco Keve" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/madz.webp" alt="Madz Global" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/gemcorp.webp" alt="Gemcorp" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/ensa.webp" alt="ENSA, Seguros de Angola" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/viva.webp" alt="Viva Seguros" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/prefira.webp" alt="Prefira Seguros" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/sonangol.webp" alt="Sonangol" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/alfort.webp" alt="Alfort Petroleum" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/endiama.webp" alt="Endiama" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/sika.webp" alt="Sika" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/weber.webp" alt="Weber Saint-Gobain" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/ato.webp" alt="ATO, Airport Temporary Operator" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/noatum.webp" alt="Noatum Maritime" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/cfao.webp" alt="CFAO Mobility" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/mdc.webp" alt="MDC Home Furnishings" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/integer.webp" alt="Integer Consulting" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/girassol.webp" alt="Clínica Girassol" width="448" height="224" loading="lazy" decoding="async"></li>
+  </ul>
+</section>
+
 <section>
   <div class="cta-band">
     <div class="reveal">
@@ -1079,6 +1115,37 @@ header.home.has-cover .hero-cover::after{
     <div class="cell reveal"><h3>Tecnologia</h3><p>Infra-estruturas, sistemas, cibersegurança e transformação digital: o parceiro tecnológico que mantém as operações a funcionar.</p></div>
   </div>
   <div style="text-align:center;margin-top:2.4rem"><a class="btn reveal" href="#companies">Conheça as empresas</a></div>
+</section>
+
+<section class="partners">
+  <p class="sec-label">Com Quem Trabalhamos</p>
+  <div class="reveal">
+    <h2>Com quem <span class="lt">trabalhamos.</span></h2>
+    <p class="lead">Entidades com as quais as empresas da INOV Holding trabalham, da banca e dos seguros à energia, aos recursos minerais, à indústria e aos serviços.</p>
+  </div>
+  <ul class="partners-grid reveal" aria-label="Entidades com as quais as empresas da INOV Holding trabalham">
+    <li class="partner"><img src="/logos/bfa-ga.webp" alt="BFA Gestão de Activos" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/bfa-cm.webp" alt="BFA Capital Markets" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/bfa-pensoes.webp" alt="BFA Pensões" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/bci.webp" alt="BCI, Banco de Comércio e Indústria" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/keve.webp" alt="Banco Keve" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/madz.webp" alt="Madz Global" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/gemcorp.webp" alt="Gemcorp" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/ensa.webp" alt="ENSA, Seguros de Angola" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/viva.webp" alt="Viva Seguros" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/prefira.webp" alt="Prefira Seguros" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/sonangol.webp" alt="Sonangol" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/alfort.webp" alt="Alfort Petroleum" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/endiama.webp" alt="Endiama" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/sika.webp" alt="Sika" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/weber.webp" alt="Weber Saint-Gobain" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/ato.webp" alt="ATO, Airport Temporary Operator" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/noatum.webp" alt="Noatum Maritime" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/cfao.webp" alt="CFAO Mobility" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/mdc.webp" alt="MDC Home Furnishings" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/integer.webp" alt="Integer Consulting" width="448" height="224" loading="lazy" decoding="async"></li>
+    <li class="partner"><img src="/logos/girassol.webp" alt="Clínica Girassol" width="448" height="224" loading="lazy" decoding="async"></li>
+  </ul>
 </section>
 
 <section>

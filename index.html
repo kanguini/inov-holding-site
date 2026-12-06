@@ -165,6 +165,12 @@ h3{font-family:var(--head);font-weight:600;color:var(--navy);letter-spacing:-.01
 .topline .step{font-family:var(--head);font-size:.7rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--steel);display:block;margin-bottom:.8rem}
 .topline h3{font-size:1.25rem;margin-bottom:.6rem}
 .topline p{font-size:.9rem;color:var(--grey)}
+.markets{margin-top:3.4rem;border-bottom:1px solid var(--line)}
+.market{display:grid;grid-template-columns:minmax(200px,1fr) 2.4fr;gap:2.4rem;padding:1.6rem 0;border-top:1px solid var(--line)}
+.market .mode{font-family:var(--head);font-size:.68rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.45rem}
+.market h3{font-size:1.25rem}
+.market p{color:var(--mut);font-size:.95rem;margin:0}
+@media(max-width:760px){.market{grid-template-columns:1fr;gap:.7rem}}
 .partners .lead{max-width:46rem}
 .partners-grid{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:.75rem}
 .partner{background:var(--white);aspect-ratio:2/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -735,24 +741,28 @@ header.home.has-cover .hero-cover::after{
 
 <section>
   <p class="sec-label">Where We Operate</p>
-  <h2 class="reveal">Decisions in Luanda. Work <span class="lt">where clients need it.</span></h2>
+  <div class="grid-2">
+    <div class="reveal">
+      <h2>Decisions in Luanda. Work <span class="lt">where clients need it.</span></h2>
+      <div class="prose">
+        <p><strong>International clients in Angola.</strong> Angola rewards local knowledge and punishes its absence. For international groups setting up here, INOV is the local partner that already has the teams, the processes and the regulatory knowledge in place, and the advisory arm to run the corporate functions until theirs are ready.</p>
+        <p>Outside Angola, we grow at the pace of our ability to deliver, in three steps.</p>
+      </div>
+      <a class="btn" href="#advisory">Explore INOV Advisory</a>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar"><h3><span>I</span>Prove at home</h3><p>No platform leaves Angola before mastering its home market. Domestic reputation is the boarding pass.</p></div>
+      <div class="pillar"><h3><span>II</span>Follow the clients</h3><p>We expand to where our clients need us: first on individual projects, then with established presence.</p></div>
+      <div class="pillar"><h3><span>III</span>Put down roots</h3><p>Representations and operations with local teams and partnerships.</p></div>
+    </div>
+  </div>
+  <div class="markets">
   <div class="market reveal"><div><span class="mode">Group Headquarters</span><h3>Angola</h3></div>
     <p>Luanda is the centre of decision-making, governance and operations for every platform in the group. It is home to our companies' head offices, our core teams and the Legal Directorate that keeps the whole structure rigorous. Angola is where every platform proved itself before working abroad.</p></div>
   <div class="market reveal"><div><span class="mode">Representation</span><h3>South Africa</h3></div>
     <p>Permanent representation of our communication and corporate events platform in South Africa, close to multinational clients with operations across Southern Africa.</p></div>
   <div class="market reveal"><div><span class="mode">Operations</span><h3>Africa</h3></div>
     <p>We deliver corporate events and brand activations for international clients in markets such as Kenya, Mozambique and Ethiopia, to the execution standard built in Luanda.</p></div>
-  <div class="market reveal"><div><span class="mode">Gateway</span><h3>International clients in Angola</h3></div>
-    <p>Angola rewards local knowledge and punishes its absence. For international groups setting up here, INOV provides the local partner that already has licences, teams and suppliers in place, and the advisory arm to run the corporate functions until theirs are ready.</p></div>
-</section>
-
-<section class="cream">
-  <p class="sec-label">Our Internationalisation Model</p>
-  <h2 class="reveal">Growing outward <span class="lt">without losing the centre.</span></h2>
-  <div class="grid-3">
-    <div class="topline reveal"><span class="step">I · Prove</span><h3>Excellence at home</h3><p>No platform leaves Angola before mastering its home market. Domestic reputation is the boarding pass.</p></div>
-    <div class="topline reveal"><span class="step">II · Follow</span><h3>Follow the clients</h3><p>We expand to where our clients need us: first on individual projects, then with established presence.</p></div>
-    <div class="topline reveal"><span class="step">III · Root</span><h3>Presence with substance</h3><p>Representations and operations with local teams and partnerships. We grow at the pace of our ability to deliver.</p></div>
   </div>
 </section>
 
@@ -1212,25 +1222,29 @@ header.home.has-cover .hero-cover::after{
 </section>
 
 <section>
-  <p class="sec-label">Os Nossos Mercados</p>
-  <h2 class="reveal">Decisões em Luanda. Trabalho <span class="lt">onde os clientes precisam.</span></h2>
+  <p class="sec-label">Onde Operamos</p>
+  <div class="grid-2">
+    <div class="reveal">
+      <h2>Decisões em Luanda. Trabalho <span class="lt">onde os clientes precisam.</span></h2>
+      <div class="prose">
+        <p><strong>Clientes internacionais em Angola.</strong> Angola recompensa o conhecimento local e castiga a sua ausência. Para grupos internacionais que se instalam no país, a INOV é o parceiro local que já tem as equipas, os processos e o conhecimento regulatório no terreno, e o braço de consultoria que assegura as funções corporativas até as suas estarem prontas.</p>
+        <p>Fora de Angola, crescemos ao ritmo da nossa capacidade de entregar, em três passos.</p>
+      </div>
+      <a class="btn" href="#advisory">Conhecer a INOV Consultoria</a>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar"><h3><span>I</span>Provar em casa</h3><p>Nenhuma plataforma sai de Angola antes de dominar o seu mercado de origem. A reputação em casa é o que abre as portas lá fora.</p></div>
+      <div class="pillar"><h3><span>II</span>Acompanhar os clientes</h3><p>Expandimos para onde os nossos clientes precisam de nós: primeiro em projectos pontuais, depois com presença estabelecida.</p></div>
+      <div class="pillar"><h3><span>III</span>Enraizar</h3><p>Representações e operações com equipas e parcerias locais.</p></div>
+    </div>
+  </div>
+  <div class="markets">
   <div class="market reveal"><div><span class="mode">Sede do Grupo</span><h3>Angola</h3></div>
     <p>Luanda é o centro de decisão, governação e operações de todas as plataformas do grupo. É aqui que estão as sedes das nossas empresas, as nossas equipas nucleares e a Direcção Jurídica que assegura o rigor de toda a estrutura. Angola é onde cada plataforma provou o que vale antes de trabalhar fora do país.</p></div>
   <div class="market reveal"><div><span class="mode">Representação</span><h3>África do Sul</h3></div>
     <p>Representação permanente da nossa plataforma de comunicação e eventos corporativos na África do Sul, junto de clientes multinacionais com operações em toda a África Austral.</p></div>
   <div class="market reveal"><div><span class="mode">Operações</span><h3>África</h3></div>
     <p>Realizamos eventos corporativos e activações de marca para clientes internacionais em mercados como o Quénia, Moçambique e a Etiópia, com o padrão de execução construído em Luanda.</p></div>
-  <div class="market reveal"><div><span class="mode">Porta de Entrada</span><h3>Clientes internacionais em Angola</h3></div>
-    <p>Angola recompensa o conhecimento local e castiga a sua ausência. Para grupos internacionais que se instalam no país, a INOV é o parceiro local que já tem licenças, equipas e fornecedores no terreno, e o braço de consultoria que assegura as funções corporativas até as suas estarem prontas.</p></div>
-</section>
-
-<section class="cream">
-  <p class="sec-label">O Nosso Modelo de Internacionalização</p>
-  <h2 class="reveal">Crescer para fora <span class="lt">sem perder o centro.</span></h2>
-  <div class="grid-3">
-    <div class="topline reveal"><span class="step">I · Provar</span><h3>Excelência em casa</h3><p>Nenhuma plataforma sai de Angola antes de dominar o seu mercado de origem. A reputação em casa é o que abre as portas lá fora.</p></div>
-    <div class="topline reveal"><span class="step">II · Seguir</span><h3>Acompanhar os clientes</h3><p>Expandimos para onde os nossos clientes precisam de nós: primeiro em projectos pontuais, depois com presença estabelecida.</p></div>
-    <div class="topline reveal"><span class="step">III · Enraizar</span><h3>Presença com substância</h3><p>Representações e operações com equipas e parcerias locais. Crescemos ao ritmo da nossa capacidade de entregar.</p></div>
   </div>
 </section>
 

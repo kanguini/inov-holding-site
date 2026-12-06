@@ -6,6 +6,16 @@
 <title>INOV Holding | Angolan holding company in Luanda</title>
 <meta name="description" content="Angolan holding company headquartered in Luanda. Six companies across strategic sectors, and an entry point for companies operating in Angola.">
 <meta name="theme-color" content="#002F55">
+<script>
+/* Língua à entrada: na versão inglesa (/), quem já escolheu PT ou tem o navegador em português
+   segue para /pt/. A escolha feita no botão EN/PT fica guardada e prevalece. A versão /pt/ nunca redirecciona. */
+(function(){try{
+  if(document.documentElement.lang!=='en')return;
+  var e=localStorage.getItem('inov-lang');
+  var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+  if(e?e==='pt':/^pt\b/i.test(l))location.replace('/pt/'+location.hash);
+}catch(x){}})();
+</script>
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://inovholding.com/">
 <link rel="alternate" hreflang="en" href="https://inovholding.com/">
@@ -1920,6 +1930,7 @@ document.addEventListener('click', function(ev){
   const btn = ev.target.closest('.lang-toggle button');
   if(btn){
     // Cada língua tem o seu endereço: trocar de língua muda de / para /pt/ (e vice-versa), mantendo a página.
+    try{ localStorage.setItem('inov-lang', btn.dataset.lang); }catch(x){}
     if(btn.dataset.lang !== PAGE_LANG){ location.href = (btn.dataset.lang==='pt' ? '/pt/' : '/') + location.hash; return; }
     LANG = btn.dataset.lang; render(); return;
   }

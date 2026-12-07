@@ -376,6 +376,15 @@ header.home.has-cover .hero-cover .cover-tag{display:none}
 .pos .btn-sm{font-family:var(--head);font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);border:1px solid var(--navy);padding:.6rem 1.1rem;background:none;cursor:pointer;white-space:nowrap;transition:.3s}
 .pos .btn-sm:hover{background:var(--navy);color:var(--cream)}
 .pos-empty{color:var(--grey);margin-top:1.5rem}
+.pos-more{grid-column:1/-1;margin-top:-.4rem}
+.pos-more summary{cursor:pointer;font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);list-style:none;display:inline-flex;align-items:center;gap:.5rem}
+.pos-more summary::-webkit-details-marker{display:none}
+.pos-more summary::after{content:"+";font-size:1rem;line-height:1}
+.pos-more[open] summary::after{content:"−"}
+.pos-more>p{margin-top:1rem;max-width:68ch;color:var(--mut)}
+.pos-more h4{font-family:var(--head);font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--tx);margin:1.4rem 0 .5rem}
+.pos-more ul{margin:0;padding-left:1.1rem;max-width:68ch;color:var(--mut)}
+.pos-more li{margin:.3rem 0;font-size:.95rem}
 .form-ok{color:var(--navy);font-family:var(--head);font-weight:600;margin-top:1rem}
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -1655,7 +1664,17 @@ const INOV = {
       services:{en:['Technology infrastructure','Systems integration','IT consulting','Cybersecurity'], pt:['Infra-estruturas tecnológicas','Integração de sistemas','Consultoria tecnológica','Cibersegurança']} }
   ],
   publications: [],
-  positions: []
+  positions: [
+    { dept:{en:'Creative Industries · Graphic Production', pt:'Indústrias Criativas · Produção Gráfica'},
+      title:{en:'Managing Director', pt:'Director Geral'},
+      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'},
+      summary:{en:'To lead a group company in the graphic sector, covering graphic production, stand building and joinery. Reports to the Board of Directors on results, team and operations.',
+               pt:'Para dirigir uma empresa do grupo no ramo gráfico, com produção gráfica, construção de stands e carpintaria. Responde ao Conselho de Administração pelos resultados, pela equipa e pela operação.'},
+      resp:{en:['Define and deliver the business plan and the annual budget','Lead production, sales and the team','Ensure deadlines, quality and margins on every project','Report results to the Board of Directors'],
+            pt:['Definir e executar o plano de negócio e o orçamento anual','Dirigir a produção, a área comercial e a equipa','Assegurar prazos, qualidade e margens em cada projecto','Reportar resultados ao Conselho de Administração']},
+      profile:{en:['Proven experience leading a company or business unit, ideally in graphic production or manufacturing','Knowledge of graphic production processes and cost management','Leadership and a track record with corporate clients','Based in Luanda or willing to relocate'],
+               pt:['Experiência comprovada na direcção de uma empresa ou unidade de negócio, de preferência na produção gráfica ou industrial','Conhecimento dos processos de produção gráfica e da gestão de custos','Capacidade de liderança e experiência com clientes corporativos','Residência em Luanda ou disponibilidade para residir']} }
+  ]
 };
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function escUrl(u){ try{ const p=new URL(u,location.href); return ['http:','https:','mailto:'].includes(p.protocol)?p.href:'#'; }catch(e){ return '#'; } }
@@ -1720,7 +1739,7 @@ function renderPositions(){
     const el = document.getElementById('careers-'+lg);
     if(el){
       el.innerHTML = INOV.positions.length
-        ? INOV.positions.map(p=>`<div class="pos reveal"><div><span class="pos-dept">${esc(pick(p.dept,lg))}</span><h3>${esc(pick(p.title,lg))}</h3></div><div class="pos-tags">${esc(p.location)} · ${esc(pick(p.type,lg))}</div><button class="btn-sm" data-apply="${esc(pick(p.title,lg))}">${lg==='pt'?'Candidatar':'Apply'}</button></div>`).join('')
+        ? INOV.positions.map(p=>`<div class="pos reveal"><div><span class="pos-dept">${esc(pick(p.dept,lg))}</span><h3>${esc(pick(p.title,lg))}</h3></div><div class="pos-tags">${esc(p.location)} · ${esc(pick(p.type,lg))}</div><button class="btn-sm" data-apply="${esc(pick(p.title,lg))}">${lg==='pt'?'Candidatar':'Apply'}</button>${p.summary?`<details class="pos-more"><summary>${lg==='pt'?'Ver detalhes da vaga':'View role details'}</summary><p>${esc(pick(p.summary,lg))}</p>${p.resp?`<h4>${lg==='pt'?'Responsabilidades':'Responsibilities'}</h4><ul>${pick(p.resp,lg).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${p.profile?`<h4>${lg==='pt'?'Perfil':'Profile'}</h4><ul>${pick(p.profile,lg).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</details>`:''}</div>`).join('')
         : `<p class="pos-empty">${lg==='pt'?'Sem vagas abertas neste momento. Envie uma candidatura espontânea abaixo.':'No open roles right now. Send a general application below.'}</p>`;
     }
     const sel = document.getElementById(lg+'-ap-pos');

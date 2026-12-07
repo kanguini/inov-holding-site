@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Painel | INOV HOLDING</title>
 <link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#002F55; --navy-2:#0A4575; --cream:#FBFAF5; --ink:#1B2733;
@@ -30,8 +33,10 @@
   .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
   .login-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:38px;width:100%;max-width:380px;box-shadow:0 24px 60px rgba(0,47,85,.08)}
   .brand{display:flex;align-items:center;gap:10px;margin-bottom:24px}
-  .brand .mark{width:38px;height:38px;border-radius:9px;background:var(--navy);color:var(--cream);display:grid;place-items:center;font-weight:700}
-  .brand b{font-size:15px;letter-spacing:.04em}
+  .brand .mark{width:38px;height:38px;flex:0 0 38px;display:block}
+  .brand .mark .mk-bg{fill:var(--navy)}
+  .brand .mark .mk-fg{fill:var(--cream)}
+  .brand b{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:700;font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);line-height:1.05;white-space:nowrap}
   .brand span{display:block;font-size:11px;color:var(--steel);letter-spacing:.12em;text-transform:uppercase}
 
   label{display:block;font-size:12px;font-weight:600;color:var(--steel);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
@@ -42,7 +47,10 @@
   /* Shell */
   .shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
   aside{background:var(--navy);color:#cfe0ee;padding:22px 16px;display:flex;flex-direction:column}
-  aside .brand .mark{background:#fff;color:var(--navy)}
+  aside .brand .mark{width:32px;height:32px;flex-basis:32px}
+  aside .brand .mark .mk-bg{fill:var(--cream)}
+  aside .brand .mark .mk-fg{fill:var(--navy)}
+  aside .brand b{font-size:14px}
   aside .brand b,aside .brand span{color:#fff}
   nav.side{margin-top:18px;display:flex;flex-direction:column;gap:2px;flex:1}
   nav.side button{display:flex;justify-content:space-between;align-items:center;gap:8px;background:transparent;border:0;color:#cfe0ee;text-align:left;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500}
@@ -108,7 +116,7 @@
 <!-- LOGIN -->
 <div id="login" class="login-wrap">
   <form class="login-card" id="loginForm">
-    <div class="brand"><span class="mark">I</span><div><b>INOV HOLDING</b><span>Painel</span></div></div>
+    <div class="brand"><svg class="mark" viewBox="0 0 713 713" aria-hidden="true"><rect class="mk-bg" width="713" height="713"/><rect class="mk-fg" x="284" y="146" width="146" height="147"/><polygon class="mk-fg" points="284,323 430,398 430,608 292,608"/></svg><div><b>INOV HOLDING</b><span>Painel</span></div></div>
     <label for="li-email">E-mail</label>
     <input id="li-email" type="email" autocomplete="username" required>
     <label for="li-pass">Palavra-passe</label>
@@ -121,7 +129,7 @@
 <!-- APP -->
 <div id="app" class="shell hidden">
   <aside>
-    <div class="brand"><span class="mark">I</span><div><b>INOV HOLDING</b><span>Painel</span></div></div>
+    <div class="brand"><svg class="mark" viewBox="0 0 713 713" aria-hidden="true"><rect class="mk-bg" width="713" height="713"/><rect class="mk-fg" x="284" y="146" width="146" height="147"/><polygon class="mk-fg" points="284,323 430,398 430,608 292,608"/></svg><div><b>INOV HOLDING</b><span>Painel</span></div></div>
     <nav class="side" id="tabs">
       <button data-tab="applications" class="active">Candidaturas <span class="badge hidden" id="b-app">0</span></button>
       <button data-tab="messages">Mensagens <span class="badge hidden" id="b-msg">0</span></button>

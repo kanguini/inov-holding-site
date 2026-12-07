@@ -2,7 +2,8 @@
 import { Router } from 'express';
 import { q, getSetting } from '../db.js';
 import { shapePublication, shapeCompany, shapePosition } from '../shape.js';
-import { uploadCv, uploadNone } from '../upload.js';
+import fs from 'fs';
+import { uploadCv, uploadNone, isPdfFile } from '../upload.js';
 import { notify } from '../email.js';
 import { rateLimit } from '../security.js';
 
@@ -78,13 +79,16 @@ router.post('/applications', formLimit, (req, res) => {
       const code = uploadErr.message === 'invalid_file_type' ? 'invalid_file_type' : 'upload_error';
       return res.status(400).json({ error: code });
     }
+    // Um CV recusado não fica guardado na pasta privada.
+    const discard = () => { if (req.file) fs.unlink(req.file.path, () => {}); };
     try {
       const b = req.body || {};
-      if (isBot(b)) return res.json({ ok: true });
+      if (isBot(b)) { discard(); return res.json({ ok: true }); }
       const name = clean(b.name, 200);
       const email = clean(b.email, 200);
       const message = clean(b.message, 5000);
-      if (!name || !isEmail(email) || !message) return res.status(400).json({ error: 'invalid_input' });
+      if (!name || !isEmail(email) || !message) { discard(); return res.status(400).json({ error: 'invalid_input' }); }
+      if (req.file && !isPdfFile(req.file.path)) { discard(); return res.status(400).json({ error: 'invalid_file_type' }); }
       const cv = req.file ? req.file.filename : null; // nome na pasta privada CV_DIR
       await q(
         'INSERT INTO applications (name, email, position, link, message, cv) VALUES (?,?,?,?,?,?)',

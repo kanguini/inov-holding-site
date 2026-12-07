@@ -26,8 +26,6 @@ const DESTINO   = 'geral@inovholding.com';
 const CV_MAX    = 3 * 1024 * 1024;   // a Graph aceita mensagens até ~4 MB com anexos em linha
 const CV_TIPOS  = [
     'pdf'  => 'application/pdf',
-    'doc'  => 'application/msword',
-    'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 ];
 
 header('Content-Type: application/json; charset=utf-8');
@@ -149,9 +147,8 @@ if ($tipo === 'application' && !empty($_FILES['cv']) && ($_FILES['cv']['error'] 
     $ext = strtolower(pathinfo((string)$f['name'], PATHINFO_EXTENSION));
     if (!isset(CV_TIPOS[$ext])) responder(false, 'cv-tipo');
     $dados = (string)file_get_contents($f['tmp_name']);
-    // Confirma o tipo pelo conteúdo: PDF começa por %PDF, DOCX é ZIP (PK), DOC é OLE (D0 CF 11 E0).
-    $assinaturas = ['pdf' => '%PDF', 'docx' => "PK\x03\x04", 'doc' => "\xD0\xCF\x11\xE0"];
-    if (strncmp($dados, $assinaturas[$ext], strlen($assinaturas[$ext])) !== 0) responder(false, 'cv-tipo');
+    // Só PDF, confirmado pelo conteúdo: o cabeçalho %PDF- tem de estar no primeiro KB.
+    if (strpos(substr($dados, 0, 1024), '%PDF-') === false) responder(false, 'cv-tipo');
     $base = preg_replace('/[^A-Za-z0-9._-]+/', '-', pathinfo((string)$f['name'], PATHINFO_FILENAME)) ?: 'cv';
     $anexo = ['nome' => mb_substr($base, 0, 60) . '.' . $ext, 'tipo' => CV_TIPOS[$ext], 'dados' => $dados];
 }

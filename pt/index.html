@@ -1108,7 +1108,7 @@ header.home.has-cover{justify-content:flex-end;padding-bottom:clamp(3.5rem,11vh,
         <div><label for="en-ap-pos">Position</label>
           <select id="en-ap-pos" name="position"><option>General application</option></select></div>
         <div><label for="en-ap-link">Portfolio / LinkedIn (optional)</label><input id="en-ap-link" name="link" type="url" placeholder="https://"></div>
-        <div><label for="en-ap-cv">CV in PDF or Word (optional, up to 3 MB)</label><input id="en-ap-cv" name="cv" type="file" accept=".pdf,.doc,.docx"></div>
+        <div><label for="en-ap-cv">CV in PDF (optional, up to 3 MB)</label><input id="en-ap-cv" name="cv" type="file" accept=".pdf,application/pdf"></div>
         <div><label for="en-ap-msg">Cover note</label><textarea id="en-ap-msg" name="message" rows="5" required></textarea></div>
         <div class="consent"><input id="en-ap-ok" name="consent" type="checkbox" value="1" required><label for="en-ap-ok">I have read the <a href="/privacidade.html#en">privacy policy</a> and agree to my data being used for recruitment.</label></div>
         <button type="submit">Submit application</button>
@@ -1577,7 +1577,7 @@ header.home.has-cover{justify-content:flex-end;padding-bottom:clamp(3.5rem,11vh,
         <div><label for="pt-ap-pos">Vaga</label>
           <select id="pt-ap-pos" name="position"><option>Candidatura espontânea</option></select></div>
         <div><label for="pt-ap-link">Portfólio / LinkedIn (opcional)</label><input id="pt-ap-link" name="link" type="url" placeholder="https://"></div>
-        <div><label for="pt-ap-cv">CV em PDF ou Word (opcional, até 3 MB)</label><input id="pt-ap-cv" name="cv" type="file" accept=".pdf,.doc,.docx"></div>
+        <div><label for="pt-ap-cv">CV em PDF (opcional, até 3 MB)</label><input id="pt-ap-cv" name="cv" type="file" accept=".pdf,application/pdf"></div>
         <div><label for="pt-ap-msg">Mensagem</label><textarea id="pt-ap-msg" name="message" rows="5" required></textarea></div>
         <div class="consent"><input id="pt-ap-ok" name="consent" type="checkbox" value="1" required><label for="pt-ap-ok">Li a <a href="/privacidade.html">política de privacidade</a> e autorizo o tratamento dos meus dados para fins de recrutamento.</label></div>
         <button type="submit">Enviar candidatura</button>
@@ -1906,9 +1906,14 @@ async function submitForm(ev, type, lang){
   if(fb) fb.textContent = '';
   // O CV segue anexado ao e-mail: limite de 3 MB (a Microsoft Graph aceita até ~4 MB por mensagem).
   const cv = f.querySelector('input[type="file"]');
-  if(cv && cv.files && cv.files[0] && cv.files[0].size > 3*1024*1024){
+  const cvFile = cv && cv.files && cv.files[0];
+  const cvErr = !cvFile ? '' :
+    !/\.pdf$/i.test(cvFile.name) ? (lang==='pt' ? 'O CV tem de estar em PDF. Guarde-o em PDF e volte a anexá-lo.' : 'The CV must be a PDF. Please save it as a PDF and attach it again.') :
+    cvFile.size > 3*1024*1024 ? (lang==='pt' ? 'O CV tem mais de 3 MB. Envie um ficheiro mais pequeno.' : 'The CV is larger than 3 MB. Please send a smaller file.') : '';
+  if(cvErr){
     if(!fb){ fb=document.createElement('p'); fb.className='form-feedback'; fb.setAttribute('role','alert'); f.appendChild(fb); }
-    fb.textContent = lang==='pt' ? 'O CV tem mais de 3 MB. Envie um ficheiro mais pequeno.' : 'The CV is larger than 3 MB. Please send a smaller file.';
+    fb.textContent = cvErr;
+    if(cv) cv.focus();
     return false;
   }
   if(btn){ btn.disabled=true; btn.textContent = sending[lang]||sending.en; }

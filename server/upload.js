@@ -37,7 +37,7 @@ const storage = multer.diskStorage({
   },
 });
 
-// CVs: documents only, 8 MB, private folder.
+// CVs: só PDF, 8 MB, pasta privada. O conteúdo confirma-se depois com isPdfFile().
 const cvStorage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, CV_DIR),
   filename: (req, file, cb) => cb(null, randomName(file)),
@@ -46,10 +46,27 @@ export const uploadCv = multer({
   storage: cvStorage,
   limits: { fileSize: 8 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
-    const ok = /\.(pdf|doc|docx)$/i.test(file.originalname);
+    const mimeOk = !file.mimetype || ['application/pdf', 'application/x-pdf', 'application/octet-stream'].includes(file.mimetype);
+    const ok = /\.pdf$/i.test(file.originalname) && mimeOk;
     cb(ok ? null : new Error('invalid_file_type'), ok);
   },
 });
+
+// Confirma pelo conteúdo que o ficheiro é mesmo um PDF: o cabeçalho %PDF- tem de
+// aparecer no primeiro KB (a extensão e o tipo indicados pelo navegador não chegam).
+export function isPdfFile(file) {
+  let fd;
+  try {
+    fd = fs.openSync(file, 'r');
+    const buf = Buffer.alloc(1024);
+    const n = fs.readSync(fd, buf, 0, 1024, 0);
+    return buf.subarray(0, n).includes('%PDF-');
+  } catch {
+    return false;
+  } finally {
+    if (fd !== undefined) fs.closeSync(fd);
+  }
+}
 
 // Images: logos / covers / sector photos, 5 MB.
 export const uploadImage = multer({

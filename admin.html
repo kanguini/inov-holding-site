@@ -106,7 +106,7 @@
   /* Drawer / editor */
   .drawer-bg{position:fixed;inset:0;background:rgba(0,18,33,.4);display:none;z-index:40}
   .drawer-bg.open{display:block}
-  .drawer{position:fixed;top:0;right:0;height:100vh;width:min(620px,94vw);background:var(--cream);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,47,85,.12);transform:translateX(100%);transition:transform .25s ease;z-index:50;display:flex;flex-direction:column}
+  .drawer{position:fixed;top:0;right:0;height:100vh;width:min(760px,94vw);background:var(--cream);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,47,85,.12);transform:translateX(100%);transition:transform .25s ease;z-index:50;display:flex;flex-direction:column}
   .drawer{visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
   .drawer.open{transform:translateX(0);visibility:visible;transition:transform .25s ease}
   .drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);background:#fff}
@@ -121,6 +121,9 @@
   .detail select,.detail textarea{width:100%;font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink,#0b2238);margin:6px 0 8px}
   .detail label.lbl{display:block;margin-top:14px}
   .notes-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .cv-frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin:6px 0 8px;height:min(70vh,640px)}
+  .cv-frame iframe{display:block;width:100%;height:100%;border:0}
+  .cv-actions{display:flex;gap:8px;flex-wrap:wrap}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .field-group{border:1px solid var(--line);border-radius:10px;padding:6px 14px 14px;margin-top:14px;background:#fff}
   .field-group > .gl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-top:12px}
@@ -306,6 +309,14 @@ const mailto = (email, subject) => 'mailto:'+encodeURIComponent(email).replace(/
 const cvUrl = (r, ver) => '/api/admin/applications/'+r.id+'/cv'+(ver?'?ver=1':'');
 const isPdf = r => /\.pdf$/i.test(String(r.cv||''));
 
+/* Pré-visualização do CV no detalhe (só PDF; CVs antigos noutro formato só se descarregam). */
+function cvBlock(r){
+  if(!r.cv) return '<p>Não enviado</p>';
+  const btns = `<p class="cv-actions">${isPdf(r)?`<a class="btn ghost sm" href="${cvUrl(r,1)}" target="_blank" rel="noopener">Abrir em ecrã inteiro</a> `:''}<a class="btn ghost sm" href="${cvUrl(r)}">Descarregar CV</a></p>`;
+  if(!isPdf(r)) return btns+'<p class="muted">Pré-visualização disponível só para PDF.</p>';
+  return `<div class="cv-frame"><iframe src="${cvUrl(r,1)}#navpanes=0&view=FitH" title="Pré-visualização do CV de ${esc(r.name)}"></iframe></div>`+btns;
+}
+
 /* ── Painel de detalhe (diálogo acessível) ── */
 let lastFocus=null, CURRENT=null;
 function openDrawer(title, bodyHtml, footHtml){
@@ -431,11 +442,11 @@ async function openApplication(id){
       <label class="lbl" for="d-st">Estado</label><select id="d-st">${STATUS.map(([k,l])=>`<option value="${k}" ${stKey(r)===k?'selected':''}>${esc(l)}</option>`).join('')}</select>
       <p class="lbl">Contacto</p><p><a href="${esc(mailto(r.email,subj))}">${esc(r.email)}</a></p>
       <p class="lbl">Portefólio / LinkedIn</p><p>${r.link?`<a href="${escUrl(r.link)}" target="_blank" rel="noopener noreferrer">${esc(r.link)}</a>`:'Não indicado'}</p>
-      <p class="lbl">CV</p><p>${r.cv?(isPdf(r)?`<a class="btn ghost sm" href="${cvUrl(r,1)}" target="_blank" rel="noopener">Abrir CV</a> `:'')+`<a class="btn ghost sm" href="${cvUrl(r)}">Descarregar CV</a>`:'Não enviado'}</p>
       <p class="lbl">Recebida</p><p>${esc(whenFull(r.created_at))}</p>
       <p class="lbl">Mensagem</p><p class="msg">${esc(r.message)}</p>
       <label class="lbl" for="d-notes">Notas internas</label><textarea id="d-notes" rows="4" placeholder="Impressões, entrevista, próximos passos. Só a equipa vê.">${esc(r.notes||'')}</textarea>
-      <div class="notes-row"><span class="muted" id="d-notes-st" role="status"></span><button class="btn ghost sm" id="d-notes-save" disabled>Guardar notas</button></div></div>`,
+      <div class="notes-row"><span class="muted" id="d-notes-st" role="status"></span><button class="btn ghost sm" id="d-notes-save" disabled>Guardar notas</button></div>
+      <p class="lbl">CV</p>${cvBlock(r)}</div>`,
     `<button class="btn danger" id="d-del">Apagar</button><span class="grow"></span>${ids.includes(id)?navFoot(ids,id):''}<a class="btn" href="${esc(mailto(r.email,subj))}">Responder por e-mail</a>`);
   $('#drawerFoot').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go&&openApplication(+b.dataset.go));
   $('#d-st').onchange=async e=>{

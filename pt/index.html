@@ -373,6 +373,7 @@ header.home.has-cover .hero-cover .cover-tag{display:none}
 .pos h3{font-size:1.1rem}
 .pos .pos-dept{font-family:var(--head);font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);display:block;margin-bottom:.3rem}
 .pos .pos-tags{font-size:.85rem;color:var(--grey)}
+.pos .pos-date{display:block;margin-top:.2rem;font-size:.78rem;color:var(--steel)}
 .pos .btn-sm{font-family:var(--head);font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);border:1px solid var(--navy);padding:.6rem 1.1rem;background:none;cursor:pointer;white-space:nowrap;transition:.3s}
 .pos .btn-sm:hover{background:var(--navy);color:var(--cream)}
 .pos-empty{color:var(--grey);margin-top:1.5rem}
@@ -1667,7 +1668,7 @@ const INOV = {
   positions: [
     { dept:{en:'Creative Industries · Graphic Production', pt:'Indústrias Criativas · Produção Gráfica'},
       title:{en:'Managing Director', pt:'Director Geral'},
-      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'},
+      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'}, posted:'2026-12-07',
       summary:{en:'To lead a group company in the graphic sector, covering graphic production, stand building and joinery. Reports to the Board of Directors on results, team and operations.',
                pt:'Para dirigir uma empresa do grupo no ramo gráfico, com produção gráfica, construção de stands e carpintaria. Responde ao Conselho de Administração pelos resultados, pela equipa e pela operação.'},
       resp:{en:['Define and deliver the business plan and the annual budget','Lead production, sales and the team','Ensure deadlines, quality and margins on every project','Report results to the Board of Directors'],
@@ -1676,7 +1677,7 @@ const INOV = {
                pt:['Mais de 10 anos de experiência, com percurso comprovado na direcção de uma empresa ou unidade de negócio, de preferência na produção gráfica ou industrial','Conhecimento dos processos de produção gráfica e da gestão de custos','Capacidade de liderança e experiência com clientes corporativos','Residência em Luanda ou disponibilidade para residir']} },
     { dept:{en:'Creative Industries · Graphic Production', pt:'Indústrias Criativas · Produção Gráfica'},
       title:{en:'Production Coordinator', pt:'Coordenador de Produção'},
-      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'},
+      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'}, posted:'2026-12-07',
       summary:{en:'To coordinate production at a group company in the graphic sector, from the approved file to delivery and installation. Reports to the Managing Director.',
                pt:'Para coordenar a produção de uma empresa do grupo no ramo gráfico, do ficheiro aprovado à entrega e montagem. Responde ao Director Geral.'},
       resp:{en:['Plan and schedule production across printing, finishing, stands and joinery','Coordinate the production team and external suppliers','Control deadlines, quality, materials and costs on every job','Prepare and supervise delivery and on-site installation'],
@@ -1685,7 +1686,7 @@ const INOV = {
                pt:['Experiência comprovada na coordenação de produção numa gráfica, empresa de produção gráfica ou semelhante','Conhecimento de processos de impressão, materiais e acabamentos','Organização, hábito de trabalhar com prazos curtos e de liderar equipas','Residência em Luanda ou disponibilidade para residir']} },
     { dept:{en:'Finance · Accounting', pt:'Finanças · Contabilidade'},
       title:{en:'Senior Accountant', pt:'Contabilista Sénior'},
-      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'},
+      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'}, posted:'2026-12-07',
       summary:{en:'To take charge of the accounts of a group company, from day-to-day bookkeeping to the monthly and annual close, tax filings and management reporting.',
                pt:'Para assumir a contabilidade de uma empresa do grupo, do registo diário ao fecho mensal e anual, às obrigações fiscais e ao reporte de gestão.'},
       resp:{en:['Keep the accounts in line with Angolan accounting standards (PGC)','Prepare and file tax returns and meet AGT obligations','Run the monthly and annual close, with account reconciliations','Support management reporting, budgets and audits'],
@@ -1694,7 +1695,7 @@ const INOV = {
                pt:['Licenciatura em Contabilidade, Finanças ou área afim','Experiência comprovada em contabilidade empresarial em Angola','Bom conhecimento do PGC e da legislação fiscal angolana','Inscrição na OCPCA é uma vantagem']} },
     { dept:{en:'Finance · Accounting', pt:'Finanças · Contabilidade'},
       title:{en:'Accounting Technician', pt:'Técnico de Contabilidade'},
-      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'},
+      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'}, posted:'2026-12-07',
       summary:{en:'To support the accounts of a group company, from document processing and bookkeeping to reconciliations and tax support.',
                pt:'Para apoiar a contabilidade de uma empresa do grupo, do tratamento de documentos e lançamentos às reconciliações e ao apoio fiscal.'},
       resp:{en:['Organise, classify and record accounting documents','Reconcile bank, customer and supplier accounts','Support the monthly close and tax filings','Keep files and records up to date for audits'],
@@ -1703,7 +1704,7 @@ const INOV = {
                pt:['Licenciatura ou formação técnica em Contabilidade','Experiência em contabilidade empresarial em Angola','Conhecimento do PGC e de software de contabilidade','Rigor, organização e atenção ao detalhe']} },
     { dept:{en:'People · Human Resources', pt:'Pessoas · Recursos Humanos'},
       title:{en:'Senior HR Manager', pt:'Gestor de Recursos Humanos Sénior'},
-      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'},
+      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'}, posted:'2026-12-07',
       summary:{en:'To lead human resources across group companies, from recruitment and payroll to performance, careers and compliance with labour law.',
                pt:'Para dirigir os recursos humanos das empresas do grupo, do recrutamento e processamento salarial ao desempenho, às carreiras e ao cumprimento da lei laboral.'},
       resp:{en:['Define and apply HR policies, pay and careers','Lead recruitment, onboarding and performance appraisal','Oversee payroll, social security and labour compliance','Advise management on organisation and employee relations'],
@@ -1712,7 +1713,7 @@ const INOV = {
                pt:['Licenciatura em Recursos Humanos, Psicologia, Direito ou área afim','Experiência comprovada em gestão de RH, incluindo funções de chefia','Bom conhecimento da legislação laboral angolana (Lei Geral do Trabalho)','Liderança, discrição e sentido crítico']} },
     { dept:{en:'Finance', pt:'Finanças'},
       title:{en:'Senior Finance Manager', pt:'Gestor Financeiro Sénior'},
-      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'},
+      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'}, posted:'2026-12-07',
       summary:{en:'To lead the finance function of group companies: planning, treasury, management reporting and relations with banks.',
                pt:'Para dirigir a função financeira das empresas do grupo: planeamento, tesouraria, reporte de gestão e relação com a banca.'},
       resp:{en:['Prepare budgets, forecasts and financial plans','Manage treasury, cash flow and banking relationships','Produce management reports and monitor results','Coordinate accounting, tax and audits'],
@@ -1721,7 +1722,7 @@ const INOV = {
                pt:['Licenciatura em Finanças, Economia, Gestão ou Contabilidade','Experiência comprovada em gestão financeira, incluindo funções de chefia','Conhecimento das normas contabilísticas e fiscais angolanas','Capacidade analítica e experiência em modelação financeira']} },
     { dept:{en:'Risk · Audit', pt:'Risco · Auditoria'},
       title:{en:'Senior Auditor', pt:'Auditor Sénior'},
-      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'},
+      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'}, posted:'2026-12-07',
       summary:{en:'To carry out internal audit across group companies, assessing controls, risk and compliance and following up on recommendations.',
                pt:'Para realizar a auditoria interna nas empresas do grupo, avaliando o controlo, o risco e a conformidade e acompanhando as recomendações.'},
       resp:{en:['Plan and carry out internal audits','Assess internal control, risk management and compliance','Report findings and agree action plans with management','Follow up on the implementation of recommendations'],
@@ -1730,7 +1731,7 @@ const INOV = {
                pt:['Licenciatura em Contabilidade, Auditoria, Finanças ou Gestão','Experiência comprovada em auditoria interna ou externa','Conhecimento de referenciais de controlo interno e das normas contabilísticas angolanas','Certificação profissional (por exemplo CIA ou ACCA) é uma vantagem']} },
     { dept:{en:'Commercial · Business Development', pt:'Comercial · Desenvolvimento de Negócio'},
       title:{en:'Senior Sales Manager', pt:'Gestor Comercial Sénior'},
-      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'},
+      location:'Luanda', type:{en:'Full-time', pt:'Tempo inteiro'}, posted:'2026-12-07',
       summary:{en:'To lead commercial activity, grow the client portfolio and turn opportunities into lasting business relationships.',
                pt:'Para liderar a actividade comercial, alargar a carteira de clientes e transformar oportunidades em relações de negócio duradouras.'},
       resp:{en:['Define and carry out the commercial plan and sales targets','Identify new clients and opportunities and manage the sales pipeline','Prepare proposals, negotiate terms and close contracts','Lead and develop the sales team and report on results'],
@@ -1742,6 +1743,7 @@ const INOV = {
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function escUrl(u){ try{ const p=new URL(u,location.href); return ['http:','https:','mailto:'].includes(p.protocol)?p.href:'#'; }catch(e){ return '#'; } }
 function fmtDate(iso, lg){ try{ return new Date(iso+'T00:00:00').toLocaleDateString(lg==='pt'?'pt-PT':'en-GB',{day:'2-digit',month:'short',year:'numeric'}); }catch(e){ return iso; } }
+function postedDate(iso, lg){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||''); if(!m) return iso||''; const mo=(lg==='pt'?['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])[+m[2]-1]; return (+m[3])+' '+mo+' '+m[1]; }
 function pick(o, lg){ return o ? (o[lg] || o.en || o.pt || '') : ''; }
 
 /* Sectores: setas e indicador da faixa horizontal */
@@ -1802,7 +1804,7 @@ function renderPositions(){
     const el = document.getElementById('careers-'+lg);
     if(el){
       el.innerHTML = INOV.positions.length
-        ? INOV.positions.map(p=>`<div class="pos reveal"><div><span class="pos-dept">${esc(pick(p.dept,lg))}</span><h3>${esc(pick(p.title,lg))}</h3></div><div class="pos-tags">${esc(p.location)} · ${esc(pick(p.type,lg))}</div><button class="btn-sm" data-apply="${esc(pick(p.title,lg))}">${lg==='pt'?'Candidatar':'Apply'}</button>${p.summary?`<details class="pos-more"><summary>${lg==='pt'?'Ver detalhes da vaga':'View role details'}</summary><p>${esc(pick(p.summary,lg))}</p>${p.resp?`<h4>${lg==='pt'?'Responsabilidades':'Responsibilities'}</h4><ul>${pick(p.resp,lg).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${p.profile?`<h4>${lg==='pt'?'Perfil':'Profile'}</h4><ul>${pick(p.profile,lg).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</details>`:''}</div>`).join('')
+        ? INOV.positions.map(p=>`<div class="pos reveal"><div><span class="pos-dept">${esc(pick(p.dept,lg))}</span><h3>${esc(pick(p.title,lg))}</h3></div><div class="pos-tags">${esc(p.location)} · ${esc(pick(p.type,lg))}${p.posted?`<span class="pos-date">${lg==='pt'?'Publicada a ':'Posted '}<time datetime="${esc(p.posted)}">${esc(postedDate(p.posted,lg))}</time></span>`:''}</div><button class="btn-sm" data-apply="${esc(pick(p.title,lg))}">${lg==='pt'?'Candidatar':'Apply'}</button>${p.summary?`<details class="pos-more"><summary>${lg==='pt'?'Ver detalhes da vaga':'View role details'}</summary><p>${esc(pick(p.summary,lg))}</p>${p.resp?`<h4>${lg==='pt'?'Responsabilidades':'Responsibilities'}</h4><ul>${pick(p.resp,lg).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${p.profile?`<h4>${lg==='pt'?'Perfil':'Profile'}</h4><ul>${pick(p.profile,lg).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</details>`:''}</div>`).join('')
         : `<p class="pos-empty">${lg==='pt'?'Sem vagas abertas neste momento. Envie uma candidatura espontânea abaixo.':'No open roles right now. Send a general application below.'}</p>`;
     }
     const sel = document.getElementById(lg+'-ap-pos');

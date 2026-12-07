@@ -201,7 +201,8 @@ router.get('/messages', async (req, res) => {
 });
 
 router.patch('/messages/:id', async (req, res) => {
-  await q('UPDATE messages SET is_read=? WHERE id=?', [req.body?.is_read ? 1 : 0, req.idNum]);
+  if (!('is_read' in (req.body || {}))) return res.status(400).json({ error: 'nothing_to_update' });
+  await q('UPDATE messages SET is_read=? WHERE id=?', [req.body.is_read ? 1 : 0, req.idNum]);
   res.json({ ok: true });
 });
 
@@ -215,8 +216,21 @@ router.get('/applications', async (req, res) => {
   res.json(await q('SELECT * FROM applications ORDER BY created_at DESC, id DESC'));
 });
 
+// Estados de triagem aceites (o painel mostra-os em português).
+const APP_STATUS = ['por_analisar', 'em_analise', 'entrevista', 'proposta', 'contratado', 'nao_seleccionado'];
+
+// Só actualiza os campos enviados (lida, estado, notas).
 router.patch('/applications/:id', async (req, res) => {
-  await q('UPDATE applications SET is_read=? WHERE id=?', [req.body?.is_read ? 1 : 0, req.idNum]);
+  const b = req.body || {};
+  const sets = [], vals = [];
+  if ('is_read' in b) { sets.push('is_read=?'); vals.push(b.is_read ? 1 : 0); }
+  if ('status' in b) {
+    if (!APP_STATUS.includes(b.status)) return res.status(400).json({ error: 'invalid_status' });
+    sets.push('status=?'); vals.push(b.status);
+  }
+  if ('notes' in b) { sets.push('notes=?'); vals.push(clean(b.notes, 10000)); }
+  if (!sets.length) return res.status(400).json({ error: 'nothing_to_update' });
+  await q(`UPDATE applications SET ${sets.join(', ')} WHERE id=?`, [...vals, req.idNum]);
   res.json({ ok: true });
 });
 
@@ -234,6 +248,13 @@ router.get('/applications/:id/cv', async (req, res) => {
   const ext = path.extname(file).toLowerCase();
   const nice = `CV ${String(row.name || 'candidato').replace(/[^\p{L}\p{N} ._-]/gu, '').trim().slice(0, 80) || 'candidato'}${ext}`;
   res.setHeader('Cache-Control', 'no-store');
+  // ?ver=1 abre um PDF no navegador; Word e restantes descarregam sempre.
+  if (req.query.ver === '1' && ext === '.pdf') {
+    res.removeHeader('Content-Security-Policy'); // o visualizador de PDF do navegador não abre com object-src 'none'
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `inline; filename*=UTF-8''${encodeURIComponent(nice)}`);
+    return res.sendFile(file);
+  }
   res.download(file, nice);
 });
 

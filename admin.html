@@ -76,6 +76,24 @@
   th{background:#faf8f2;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--steel)}
   tr:last-child td{border-bottom:0}
   td.actions{white-space:nowrap;text-align:right}
+  td.nowrap{white-space:nowrap}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:-8px 0 16px}
+  .filters input,.filters select{font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit;min-height:40px}
+  .filters input{flex:1 1 240px}
+  .filters select{flex:0 1 auto;width:auto;max-width:100%}
+  a.btn{display:inline-block;text-decoration:none;text-align:center}
+  .rtable tbody tr{cursor:pointer}
+  .rtable tbody tr:hover td{background:#fcfbf7}
+  .rowlink{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--navy);text-align:left;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .rowlink:hover{text-decoration:underline}
+  tr.unread .rowlink{font-weight:700}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 8px}
+  .pill.st-por_analisar{background:var(--accent);color:#3a2c08}
+  .pill.st-em_analise{background:#e4ecf4;color:var(--navy)}
+  .pill.st-entrevista{background:#e9e4f4;color:#4a3a7a}
+  .pill.st-proposta{background:#f3ece0;color:#7a5b16}
+  .pill.st-contratado{background:#e3f1ea;color:var(--ok)}
+  .pill.st-nao_seleccionado{background:#efefef;color:#5d6670}
   .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em}
   .pill.pub{background:#e3f1ea;color:var(--ok)}
   .pill.draft{background:#f3ece0;color:#7a5b16}
@@ -88,12 +106,21 @@
   /* Drawer / editor */
   .drawer-bg{position:fixed;inset:0;background:rgba(0,18,33,.4);display:none;z-index:40}
   .drawer-bg.open{display:block}
-  .drawer{position:fixed;top:0;right:0;height:100vh;width:min(560px,94vw);background:var(--cream);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,47,85,.12);transform:translateX(100%);transition:transform .25s ease;z-index:50;display:flex;flex-direction:column}
-  .drawer.open{transform:translateX(0)}
+  .drawer{position:fixed;top:0;right:0;height:100vh;width:min(620px,94vw);background:var(--cream);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,47,85,.12);transform:translateX(100%);transition:transform .25s ease;z-index:50;display:flex;flex-direction:column}
+  .drawer{visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+  .drawer.open{transform:translateX(0);visibility:visible;transition:transform .25s ease}
   .drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);background:#fff}
   .drawer header h2{font-size:18px}
   .drawer .body{padding:22px;overflow:auto;flex:1}
-  .drawer .foot{padding:16px 22px;border-top:1px solid var(--line);background:#fff;display:flex;gap:10px;justify-content:flex-end}
+  .drawer .foot{padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+  .drawer .foot .grow{flex:1}
+  .drawer .x{width:40px;height:40px;border-radius:8px;font-size:24px;line-height:1;color:var(--navy);background:transparent;border:0;cursor:pointer}
+  .drawer .x:hover{background:var(--cream)}
+  .nav-pn{display:flex;align-items:center;gap:8px}
+  .nav-pn .btn[disabled]{opacity:.4;cursor:default}
+  .detail select,.detail textarea{width:100%;font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink,#0b2238);margin:6px 0 8px}
+  .detail label.lbl{display:block;margin-top:14px}
+  .notes-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .field-group{border:1px solid var(--line);border-radius:10px;padding:6px 14px 14px;margin-top:14px;background:#fff}
   .field-group > .gl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-top:12px}
@@ -132,7 +159,23 @@
     .nav-close:hover{background:rgba(255,255,255,.08);color:#fff}
     nav.side button{min-height:44px}
     main{padding:12px 20px 28px;max-height:none;overflow:visible;min-width:0}
-    #list{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+    /* Lista em cartões: cada linha da tabela passa a um cartão */
+    .rtable,.rtable tbody,.rtable tr,.rtable td{display:block;width:100%}
+    .rtable{background:transparent;border:0}
+    .rtable thead{display:none}
+    .rtable tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+    .rtable tbody tr:hover td{background:transparent}
+    .rtable td{border:0;padding:3px 0;font-size:13px}
+    .rtable td[data-label]{display:flex;gap:10px}
+    .rtable td[data-label]::before{content:attr(data-label);flex:0 0 74px;color:var(--steel);font-size:12px;padding-top:1px}
+    .rtable td:first-child{padding-bottom:6px}
+    .rowlink{font-size:15px;min-height:32px}
+    .filters input,.filters select{flex:1 1 100%;min-height:44px}
+    .drawer{width:100vw}
+    .drawer .foot{justify-content:space-between}
+    .drawer .foot .grow{display:none}
+    .drawer .foot .nav-pn{order:-1;flex:1 1 100%;justify-content:space-between}
+    .drawer .foot > .btn:last-child{flex:1 1 auto;text-align:center}
   }
 
 </style>
@@ -147,7 +190,7 @@
     <input id="li-email" type="email" autocomplete="username" required>
     <label for="li-pass">Palavra-passe</label>
     <input id="li-pass" type="password" autocomplete="current-password" required>
-    <div class="loginerr" id="loginErr"></div>
+    <div class="loginerr" id="loginErr" role="alert"></div>
     <button class="btn" style="width:100%;margin-top:8px" type="submit">Entrar</button>
   </form>
 </div>
@@ -171,13 +214,13 @@
 
 <!-- DRAWER -->
 <div class="drawer-bg" id="drawerBg"></div>
-<div class="drawer" id="drawer">
-  <header><h2 id="drawerTitle">Editar</h2><button class="x" id="drawerClose">&times;</button></header>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <header><h2 id="drawerTitle">Detalhe</h2><button class="x" id="drawerClose" aria-label="Fechar">&times;</button></header>
   <div class="body" id="drawerBody"></div>
   <div class="foot" id="drawerFoot"></div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const $ = (s,r=document)=>r.querySelector(s);
@@ -232,281 +275,214 @@ async function refreshBadges(){
     bm.textContent=s.unreadMessages; bm.classList.toggle('hidden', !s.unreadMessages);
     ba.textContent=s.unreadApplications; ba.classList.toggle('hidden', !s.unreadApplications);
     const tot=(s.unreadMessages||0)+(s.unreadApplications||0), bt=$('#b-all'); bt.textContent=tot; bt.classList.toggle('hidden', !tot);
+    $('#navOpen').setAttribute('aria-label', tot?`Abrir menu (${tot} por ler)`:'Abrir menu');
+    document.title=(tot?`(${tot}) `:'')+'Painel | INOV HOLDING';
     STATE.stats=s;
   }catch{}
 }
 
-/* ── Drawer ── */
-function openDrawer(title, bodyHtml, footHtml){
-  $('#drawerTitle').textContent=title; $('#drawerBody').innerHTML=bodyHtml; $('#drawerFoot').innerHTML=footHtml||'';
-  $('#drawer').classList.add('open'); $('#drawerBg').classList.add('open');
+/* ── Datas na hora de Luanda ── */
+const TZ='Africa/Luanda', MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+function toDate(v){ if(!v) return null; let s=String(v); if(!/[zZ]$|[+-]\d\d:?\d\d$/.test(s)) s=s.replace(' ','T')+'Z'; const d=new Date(s); return isNaN(d)?null:d; }
+function partsLuanda(d){ const o={}; new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(p=>o[p.type]=p.value); return o; }
+function when(v){
+  const d=toDate(v); if(!d) return '';
+  const p=partsLuanda(d), t=partsLuanda(new Date()), y=partsLuanda(new Date(Date.now()-864e5));
+  const hm=p.hour+':'+p.minute, key=p.year+p.month+p.day;
+  if(key===t.year+t.month+t.day) return 'Hoje, '+hm;
+  if(key===y.year+y.month+y.day) return 'Ontem, '+hm;
+  return (+p.day)+' '+MESES[+p.month-1]+(p.year!==t.year?' '+p.year:'')+', '+hm;
 }
-function closeDrawer(){ $('#drawer').classList.remove('open'); $('#drawerBg').classList.remove('open'); }
+function whenFull(v){ const d=toDate(v); if(!d) return ''; const p=partsLuanda(d); return (+p.day)+' '+MESES[+p.month-1]+' '+p.year+', '+p.hour+':'+p.minute+' (hora de Luanda)'; }
+
+/* ── Candidaturas: vaga e estado ── */
+const SPONT='Candidatura espontânea';
+const vaga = r => (r.position && String(r.position).trim()) || SPONT;
+const STATUS=[['por_analisar','Por analisar'],['em_analise','Em análise'],['entrevista','Entrevista'],['proposta','Proposta'],['contratado','Contratado'],['nao_seleccionado','Não seleccionado']];
+const stLabel = k => (STATUS.find(s=>s[0]===k)||STATUS[0])[1];
+const stKey = r => STATUS.some(s=>s[0]===r.status) ? r.status : 'por_analisar';
+const pill = k => `<span class="pill st-${k}">${esc(stLabel(k))}</span>`;
+const mailto = (email, subject) => 'mailto:'+encodeURIComponent(email).replace(/%40/g,'@')+'?subject='+encodeURIComponent(subject);
+const cvUrl = (r, ver) => '/api/admin/applications/'+r.id+'/cv'+(ver?'?ver=1':'');
+const isPdf = r => /\.pdf$/i.test(String(r.cv||''));
+
+/* ── Painel de detalhe (diálogo acessível) ── */
+let lastFocus=null, CURRENT=null;
+function openDrawer(title, bodyHtml, footHtml){
+  if(!$('#drawer').classList.contains('open')) lastFocus=document.activeElement;
+  $('#drawerTitle').textContent=title; $('#drawerBody').innerHTML=bodyHtml; $('#drawerFoot').innerHTML=footHtml||'';
+  $('#drawer').classList.add('open'); $('#drawerBg').classList.add('open'); $('#drawer').setAttribute('aria-hidden','false');
+  $('#drawerBody').scrollTop=0; $('#drawerClose').focus();
+}
+function closeDrawer(){
+  if(!$('#drawer').classList.contains('open')) return;
+  $('#drawer').classList.remove('open'); $('#drawerBg').classList.remove('open'); $('#drawer').setAttribute('aria-hidden','true');
+  // A lista pode ter sido redesenhada: volta ao nome da linha que estava aberta.
+  const row = CURRENT!=null && document.querySelector(`tr[data-id="${CURRENT}"] .rowlink`);
+  const back = row || (lastFocus && lastFocus!==document.body && document.contains(lastFocus) ? lastFocus : null);
+  if(back) back.focus(); else document.activeElement && document.activeElement.blur();
+}
 $('#drawerClose').addEventListener('click', closeDrawer);
 $('#drawerBg').addEventListener('click', closeDrawer);
-
-/* Inline image-upload widget: returns hidden input #<id> holding the URL */
-function imgField(id, label, url){
-  return `<label>${label}</label><div class="img-field">
-    <div class="img-prev" id="${id}-prev" style="background-image:${url?`url('${esc(url)}')`:'none'}"></div>
-    <div style="flex:1">
-      <input type="hidden" id="${id}" value="${esc(url||'')}">
-      <input type="file" accept="image/*" id="${id}-file">
-      <button type="button" class="btn ghost sm" style="margin-top:6px" onclick="document.getElementById('${id}').value='';document.getElementById('${id}-prev').style.backgroundImage='none'">Remover</button>
-    </div></div>`;
-}
-function wireImg(id){
-  const f=$('#'+id+'-file'); if(!f) return;
-  f.addEventListener('change', async()=>{
-    if(!f.files[0]) return;
-    const fd=new FormData(); fd.append('file', f.files[0]);
-    try{ const r=await api('/admin/upload',{method:'POST',body:fd}); $('#'+id).value=r.url; $('#'+id+'-prev').style.backgroundImage=`url('${r.url}')`; toast('Imagem carregada'); }
-    catch(err){ toast(err.message==='invalid_file_type'?'Tipo de ficheiro inválido':'Falha no upload', true); }
-  });
-}
+document.addEventListener('keydown', e=>{
+  const dr=$('#drawer'); if(!dr.classList.contains('open')) return;
+  if(e.key==='Escape'){ e.preventDefault(); closeDrawer(); return; }
+  if(e.key==='Tab'){
+    const f=[...dr.querySelectorAll('a[href],button:not([disabled]),select,textarea,input')].filter(x=>x.offsetParent!==null);
+    if(!f.length) return; const first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+});
 const val=id=>{ const e=$('#'+id); return e?e.value:''; };
 
 /* ── Render tab ── */
 function renderTab(){
   const v=$('#view');
-  if(TAB==='overview') return renderOverview(v);
-  if(TAB==='publications') return renderPublications(v);
-  if(TAB==='positions') return renderPositions(v);
-  if(TAB==='companies') return renderCompanies(v);
-  if(TAB==='media') return renderMedia(v);
   if(TAB==='messages') return renderMessages(v);
   if(TAB==='applications') return renderApplications(v);
   if(TAB==='account') return renderAccount(v);
 }
 
-/* OVERVIEW */
-async function renderOverview(v){
-  v.innerHTML=`<div class="head"><div><h1>Visão geral</h1><div class="sub">Resumo do conteúdo e da caixa de entrada</div></div></div><div class="cards" id="ov"></div>`;
-  const s = STATE.stats || await api('/admin/stats');
-  $('#ov').innerHTML=[
-    ['Mensagens por ler', s.unreadMessages],['Candidaturas por ler', s.unreadApplications],
-    ['Publicações', s.publications],['Vagas', s.positions],['Empresas', s.companies],
-  ].map(([l,n])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+/* Linha da lista: clicar em qualquer ponto abre o detalhe (menos links e botões). */
+function wireRows(list, open){
+  list.querySelectorAll('tr[data-id]').forEach(tr=>tr.addEventListener('click', e=>{ if(e.target.closest('a,button,select')) return; open(+tr.dataset.id, tr.querySelector('.rowlink')); }));
+  list.querySelectorAll('.rowlink').forEach(b=>b.addEventListener('click', ()=>open(+b.closest('tr').dataset.id, b)));
 }
-
-/* PUBLICATIONS */
-async function renderPublications(v){
-  v.innerHTML=`<div class="head"><div><h1>Publicações</h1><div class="sub">Insights, imprensa e relatórios (EN + PT)</div></div><button class="btn" id="new">+ Nova publicação</button></div><div id="list"></div>`;
-  $('#new').onclick=()=>editPublication(null);
-  const rows = await api('/admin/publications');
-  $('#list').innerHTML = rows.length ? `<table><thead><tr><th>Data</th><th>Título (EN)</th><th>Categoria</th><th>Estado</th><th></th></tr></thead><tbody>${
-    rows.map(r=>`<tr><td>${esc(r.pdate)}</td><td>${esc(r.title_en)}</td><td>${esc(r.cat_en)}</td><td><span class="pill ${r.status==='draft'?'draft':'pub'}">${r.status==='draft'?'Rascunho':'Publicado'}</span></td>
-    <td class="actions"><button class="btn ghost sm" data-edit="${r.id}">Editar</button> <button class="btn danger sm" data-del="${r.id}">Apagar</button></td></tr>`).join('')
-  }</tbody></table>` : `<div class="empty">Sem publicações.</div>`;
-  $('#list').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editPublication(rows.find(r=>r.id==b.dataset.edit)));
-  $('#list').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>del('/admin/publications/'+b.dataset.del, renderTab));
-}
-function editPublication(r){
-  r=r||{};
-  openDrawer(r.id?'Editar publicação':'Nova publicação', `
-    <div class="row2"><div><label>Data</label><input id="f-pdate" type="date" value="${esc(r.pdate||new Date().toISOString().slice(0,10))}"></div>
-    <div><label>Estado</label><select id="f-status"><option value="published"${r.status!=='draft'?' selected':''}>Publicado</option><option value="draft"${r.status==='draft'?' selected':''}>Rascunho</option></select></div></div>
-    ${imgField('f-cover','Imagem de capa', r.cover)}
-    <div class="field-group"><div class="gl">Inglês (EN)</div>
-      <label>Categoria</label><input id="f-cat_en" value="${esc(r.cat_en)}" placeholder="Insight / Press / Report">
-      <label>Título</label><input id="f-title_en" value="${esc(r.title_en)}">
-      <label>Resumo</label><textarea id="f-excerpt_en">${esc(r.excerpt_en)}</textarea>
-      <label>Corpo (parágrafos separados por linha em branco)</label><textarea id="f-body_en" style="min-height:140px">${esc(r.body_en)}</textarea>
-    </div>
-    <div class="field-group"><div class="gl">Português (PT)</div>
-      <label>Categoria</label><input id="f-cat_pt" value="${esc(r.cat_pt)}" placeholder="Análise / Imprensa / Relatório">
-      <label>Título</label><input id="f-title_pt" value="${esc(r.title_pt)}">
-      <label>Resumo</label><textarea id="f-excerpt_pt">${esc(r.excerpt_pt)}</textarea>
-      <label>Corpo</label><textarea id="f-body_pt" style="min-height:140px">${esc(r.body_pt)}</textarea>
-    </div>`,
-    `<button class="btn ghost" onclick="closeDrawer()">Cancelar</button><button class="btn" id="save">Guardar</button>`);
-  wireImg('f-cover');
-  $('#save').onclick=async()=>{
-    const body={pdate:val('f-pdate'),status:val('f-status'),cover:val('f-cover'),
-      cat_en:val('f-cat_en'),title_en:val('f-title_en'),excerpt_en:val('f-excerpt_en'),body_en:val('f-body_en'),
-      cat_pt:val('f-cat_pt'),title_pt:val('f-title_pt'),excerpt_pt:val('f-excerpt_pt'),body_pt:val('f-body_pt')};
-    try{ await api('/admin/publications'+(r.id?'/'+r.id:''),{method:r.id?'PUT':'POST',body:JSON.stringify(body)}); closeDrawer(); toast('Guardado'); renderTab(); }
-    catch(err){ toast('Erro ao guardar',true); }
-  };
-}
-
-/* POSITIONS */
-async function renderPositions(v){
-  v.innerHTML=`<div class="head"><div><h1>Carreiras</h1><div class="sub">Vagas abertas (EN + PT)</div></div><button class="btn" id="new">+ Nova vaga</button></div><div id="list"></div>`;
-  $('#new').onclick=()=>editPosition(null);
-  const rows = await api('/admin/positions');
-  $('#list').innerHTML = rows.length ? `<table><thead><tr><th>Título (EN)</th><th>Departamento</th><th>Local</th><th>Estado</th><th></th></tr></thead><tbody>${
-    rows.map(r=>`<tr><td>${esc(r.title_en)}</td><td>${esc(r.dept_en)}</td><td>${esc(r.location)}</td><td><span class="pill ${r.status==='closed'?'closed':'open'}">${r.status==='closed'?'Fechada':'Aberta'}</span></td>
-    <td class="actions"><button class="btn ghost sm" data-edit="${r.id}">Editar</button> <button class="btn danger sm" data-del="${r.id}">Apagar</button></td></tr>`).join('')
-  }</tbody></table>` : `<div class="empty">Sem vagas.</div>`;
-  $('#list').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editPosition(rows.find(r=>r.id==b.dataset.edit)));
-  $('#list').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>del('/admin/positions/'+b.dataset.del, renderTab));
-}
-function editPosition(r){
-  r=r||{};
-  openDrawer(r.id?'Editar vaga':'Nova vaga',`
-    <div class="row2"><div><label>Local</label><input id="f-location" value="${esc(r.location||'Luanda, AO')}"></div>
-    <div><label>Estado</label><select id="f-status"><option value="open"${r.status!=='closed'?' selected':''}>Aberta</option><option value="closed"${r.status==='closed'?' selected':''}>Fechada</option></select></div></div>
-    <div class="field-group"><div class="gl">Inglês (EN)</div>
-      <label>Título</label><input id="f-title_en" value="${esc(r.title_en)}">
-      <div class="row2"><div><label>Departamento</label><input id="f-dept_en" value="${esc(r.dept_en)}"></div><div><label>Tipo</label><input id="f-type_en" value="${esc(r.type_en)}" placeholder="Full-time"></div></div>
-      <label>Resumo</label><textarea id="f-summary_en">${esc(r.summary_en)}</textarea>
-    </div>
-    <div class="field-group"><div class="gl">Português (PT)</div>
-      <label>Título</label><input id="f-title_pt" value="${esc(r.title_pt)}">
-      <div class="row2"><div><label>Departamento</label><input id="f-dept_pt" value="${esc(r.dept_pt)}"></div><div><label>Tipo</label><input id="f-type_pt" value="${esc(r.type_pt)}" placeholder="Tempo inteiro"></div></div>
-      <label>Resumo</label><textarea id="f-summary_pt">${esc(r.summary_pt)}</textarea>
-    </div>`,
-    `<button class="btn ghost" onclick="closeDrawer()">Cancelar</button><button class="btn" id="save">Guardar</button>`);
-  $('#save').onclick=async()=>{
-    const body={location:val('f-location'),status:val('f-status'),title_en:val('f-title_en'),dept_en:val('f-dept_en'),type_en:val('f-type_en'),summary_en:val('f-summary_en'),title_pt:val('f-title_pt'),dept_pt:val('f-dept_pt'),type_pt:val('f-type_pt'),summary_pt:val('f-summary_pt')};
-    try{ await api('/admin/positions'+(r.id?'/'+r.id:''),{method:r.id?'PUT':'POST',body:JSON.stringify(body)}); closeDrawer(); toast('Guardado'); renderTab(); }catch{ toast('Erro ao guardar',true); }
-  };
-}
-
-/* COMPANIES */
-async function renderCompanies(v){
-  v.innerHTML=`<div class="head"><div><h1>Empresas do grupo</h1><div class="sub">Logótipos (cinza por defeito, cor ao passar o cursor no site)</div></div><button class="btn" id="new">+ Nova empresa</button></div><div id="list"></div>`;
-  $('#new').onclick=()=>editCompany(null);
-  const rows = await api('/admin/companies');
-  $('#list').innerHTML = rows.length ? `<table><thead><tr><th>Ordem</th><th>Nome</th><th>Cor</th><th>Legenda (EN)</th><th>Link</th><th></th></tr></thead><tbody>${
-    rows.map(r=>`<tr><td>${r.sort_order}</td><td>${esc(r.name)}</td><td><span class="swatch" style="background:${esc(r.color)}"></span>${esc(r.color)}</td><td>${esc(r.cap_en)}</td><td>${r.url&&r.url!=='#'?`<a href="${esc(r.url)}" target="_blank">↗</a>`:'<span class="muted">—</span>'}</td>
-    <td class="actions"><button class="btn ghost sm" data-edit="${r.id}">Editar</button> <button class="btn danger sm" data-del="${r.id}">Apagar</button></td></tr>`).join('')
-  }</tbody></table>` : `<div class="empty">Sem empresas.</div>`;
-  $('#list').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editCompany(rows.find(r=>r.id==b.dataset.edit)));
-  $('#list').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>del('/admin/companies/'+b.dataset.del, renderTab));
-}
-function editCompany(r){
-  r=r||{};
-  openDrawer(r.id?'Editar empresa':'Nova empresa',`
-    <div class="row2"><div><label>Nome</label><input id="f-name" value="${esc(r.name)}"></div><div><label>Texto do logo (se sem imagem)</label><input id="f-word" value="${esc(r.word||r.name||'')}"></div></div>
-    <div class="row2"><div><label>Cor da marca</label><input id="f-color" type="color" value="${esc(r.color||'#002F55')}" style="height:42px;padding:4px"></div><div><label>Ordem</label><input id="f-sort_order" type="number" value="${esc(r.sort_order||0)}"></div></div>
-    <label>Website (deixe vazio se não houver)</label><input id="f-url" value="${esc(r.url&&r.url!=='#'?r.url:'')}" placeholder="https://">
-    ${imgField('f-logo','Logótipo (PNG/SVG)', r.logo)}
-    <div class="row2"><div><label>Legenda EN</label><input id="f-cap_en" value="${esc(r.cap_en)}"></div><div><label>Legenda PT</label><input id="f-cap_pt" value="${esc(r.cap_pt)}"></div></div>
-    <div class="row2"><div><label>Descrição EN</label><textarea id="f-desc_en" rows="3">${esc(r.desc_en)}</textarea></div><div><label>Descrição PT</label><textarea id="f-desc_pt" rows="3">${esc(r.desc_pt)}</textarea></div></div>
-    <div class="row2"><div><label>Principais serviços EN (um por linha)</label><textarea id="f-services_en" rows="3" placeholder="Civil construction&#10;Logistics and transport">${esc(r.services_en||'')}</textarea></div><div><label>Principais serviços PT (um por linha)</label><textarea id="f-services_pt" rows="3" placeholder="Construção civil&#10;Logística e transporte">${esc(r.services_pt||'')}</textarea></div></div>`,
-    `<button class="btn ghost" onclick="closeDrawer()">Cancelar</button><button class="btn" id="save">Guardar</button>`);
-  wireImg('f-logo');
-  $('#save').onclick=async()=>{
-    const body={name:val('f-name'),word:val('f-word'),color:val('f-color'),sort_order:val('f-sort_order'),url:val('f-url')||'#',logo:val('f-logo'),cap_en:val('f-cap_en'),cap_pt:val('f-cap_pt'),desc_en:val('f-desc_en'),desc_pt:val('f-desc_pt'),services_en:val('f-services_en'),services_pt:val('f-services_pt')};
-    try{ await api('/admin/companies'+(r.id?'/'+r.id:''),{method:r.id?'PUT':'POST',body:JSON.stringify(body)}); closeDrawer(); toast('Guardado'); renderTab(); }catch{ toast('Erro ao guardar',true); }
-  };
-}
-
-/* MEDIA */
-async function renderMedia(v){
-  const m = await api('/admin/media');
-  const s=m.sectors||{};
-  const pos=String(m.coverPos||'50% 50%').split(/\s+/);
-  const px=Math.min(100,Math.max(0,parseInt(pos[0])||50));
-  const py=Math.min(100,Math.max(0,parseInt(pos[1])||50));
-  const fit=m.coverFit==='contain'?'contain':'cover';
-  v.innerHTML=`<div class="head"><div><h1>Imagens do site</h1><div class="sub">Capa do hero e imagem de cada sector</div></div><button class="btn" id="save">Guardar alterações</button></div>
-    <div class="field-group" style="max-width:560px">
-      <div class="gl">Capa (hero)</div>${imgField('m-cover','Imagem de capa', m.cover)}
-      <div style="margin-top:12px">
-        <label>Enquadramento</label>
-        <select id="m-coverfit">
-          <option value="cover"${fit!=='contain'?' selected':''}>Preencher — corta para encher o ecrã</option>
-          <option value="contain"${fit==='contain'?' selected':''}>Mostrar imagem inteira — sem corte nem zoom</option>
-        </select>
-        <label style="margin-top:10px">Ponto focal horizontal — <span id="m-px-val">${px}%</span></label>
-        <input type="range" id="m-px" min="0" max="100" value="${px}" style="width:100%">
-        <label>Ponto focal vertical — <span id="m-py-val">${py}%</span></label>
-        <input type="range" id="m-py" min="0" max="100" value="${py}" style="width:100%">
-        <div class="sub" style="margin:2px 0 10px">O ponto focal escolhe a parte visível quando está em modo "Preencher".</div>
-        <label>Pré-visualização (proporção do ecrã)</label>
-        <div id="m-cover-prev2" style="width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;background:#eef1f4 no-repeat"></div>
-      </div>
-      <div class="gl" style="margin-top:18px">Sectores</div>
-      ${imgField('m-infrastructure','Infra-estrutura', s.infrastructure)}
-      ${imgField('m-finance','Finanças / Risco', s.finance)}
-      ${imgField('m-creative','Criatividade', s.creative)}
-    </div>`;
-  ['m-cover','m-infrastructure','m-finance','m-creative'].forEach(wireImg);
-  function updateCoverPrev(){
-    const url=val('m-cover'); const box=$('#m-cover-prev2'); if(!box) return;
-    box.style.backgroundImage = url?`url('${url}')`:'none';
-    box.style.backgroundSize = val('m-coverfit')==='contain'?'contain':'cover';
-    box.style.backgroundPosition = `${val('m-px')}% ${val('m-py')}%`;
-    $('#m-px-val').textContent = val('m-px')+'%';
-    $('#m-py-val').textContent = val('m-py')+'%';
-  }
-  ['m-coverfit','m-px','m-py'].forEach(id=>{ const e=$('#'+id); if(e) e.addEventListener('input',updateCoverPrev); });
-  // Refresh the preview once a freshly uploaded cover URL lands in the hidden input.
-  const cf=$('#m-cover-file'); if(cf) cf.addEventListener('change',()=>{ const t=setInterval(()=>{ if(val('m-cover')){ updateCoverPrev(); clearInterval(t); } },300); setTimeout(()=>clearInterval(t),6000); });
-  updateCoverPrev();
-  $('#save').onclick=async()=>{
-    const body={cover:val('m-cover'),coverFit:val('m-coverfit'),coverPos:`${val('m-px')}% ${val('m-py')}%`,sectors:{infrastructure:val('m-infrastructure'),finance:val('m-finance'),creative:val('m-creative')}};
-    try{ await api('/admin/media',{method:'PUT',body:JSON.stringify(body)}); toast('Imagens guardadas'); }catch{ toast('Erro ao guardar',true); }
-  };
+function navFoot(ids, id){
+  const i=ids.indexOf(id);
+  return `<div class="nav-pn"><button class="btn ghost sm" data-go="${i>0?ids[i-1]:''}" ${i>0?'':'disabled'} aria-label="Anterior">‹ Anterior</button><span class="muted">${i+1} de ${ids.length}</span><button class="btn ghost sm" data-go="${i<ids.length-1?ids[i+1]:''}" ${i<ids.length-1?'':'disabled'} aria-label="Seguinte">Seguinte ›</button></div>`;
 }
 
 /* MESSAGES */
+let MSG=[], MF={q:'',only:''};
 async function renderMessages(v){
-  v.innerHTML=`<div class="head"><div><h1>Mensagens de contacto</h1><div class="sub">Pedidos recebidos pelo formulário de contacto</div></div></div><div id="list"></div>`;
-  const rows = await api('/admin/messages');
-  $('#list').innerHTML = rows.length ? `<table><thead><tr><th>Data</th><th>Nome</th><th>Assunto</th><th></th></tr></thead><tbody>${
-    rows.map(r=>`<tr style="${r.is_read?'':'font-weight:600'}"><td>${esc(String(r.created_at).slice(0,16).replace('T',' '))} ${r.is_read?'':'<span class="pill new">nova</span>'}</td><td>${esc(r.name)}<div class="muted">${esc(r.email)}</div></td><td>${esc(r.subject||'—')}</td>
-    <td class="actions"><button class="btn ghost sm" data-view="${r.id}">Ver</button> <button class="btn danger sm" data-del="${r.id}">Apagar</button></td></tr>`).join('')
-  }</tbody></table>` : `<div class="empty">Sem mensagens.</div>`;
-  $('#list').querySelectorAll('[data-view]').forEach(b=>b.onclick=async()=>{
-    const r=rows.find(x=>x.id==b.dataset.view);
-    if(!r.is_read){ await api('/admin/messages/'+r.id,{method:'PATCH',body:JSON.stringify({is_read:1})}); refreshBadges(); }
-    openDrawer('Mensagem', `<div class="detail">
-      <p class="lbl">De</p><p>${esc(r.name)} &lt;${esc(r.email)}&gt;</p>
-      <p class="lbl">Organização</p><p>${esc(r.organisation||'—')}</p>
-      <p class="lbl">Assunto</p><p>${esc(r.subject||'—')}</p>
-      <p class="lbl">Data</p><p>${esc(String(r.created_at).replace('T',' ').slice(0,19))}</p>
-      <p class="lbl">Mensagem</p><p style="white-space:pre-wrap">${esc(r.message)}</p></div>`,
-      `<a class="btn ghost" href="mailto:${esc(r.email)}">Responder por e-mail</a>`);
-    renderTab();
-  });
-  $('#list').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>del('/admin/messages/'+b.dataset.del, ()=>{refreshBadges();renderTab();}));
+  v.innerHTML=`<div class="head"><div><h1>Mensagens de contacto</h1><div class="sub" id="m-sub">Pedidos recebidos pelo formulário de contacto</div></div></div>
+    <div class="filters"><input type="search" id="mf-q" placeholder="Procurar por nome, e-mail ou organização" aria-label="Procurar mensagens" value="${esc(MF.q)}">
+    <select id="mf-only" aria-label="Filtrar mensagens"><option value="">Todas</option><option value="unread" ${MF.only==='unread'?'selected':''}>Por ler</option></select></div><div id="list"></div>`;
+  MSG = await api('/admin/messages');
+  $('#mf-q').addEventListener('input', e=>{ MF.q=e.target.value; drawMessages(); });
+  $('#mf-only').addEventListener('change', e=>{ MF.only=e.target.value; drawMessages(); });
+  drawMessages();
+}
+function msgFiltered(){ const q=MF.q.trim().toLowerCase(); return MSG.filter(r=>(!MF.only||!r.is_read) && (!q || [r.name,r.email,r.organisation,r.subject].join(' ').toLowerCase().includes(q))); }
+function drawMessages(){
+  const rows=msgFiltered(), unread=MSG.filter(r=>!r.is_read).length;
+  $('#m-sub').textContent = MSG.length ? `${MSG.length} ${MSG.length===1?'mensagem':'mensagens'}${unread?` · ${unread} por ler`:''}` : 'Pedidos recebidos pelo formulário de contacto';
+  $('#list').innerHTML = !MSG.length ? `<div class="empty">Ainda não chegaram mensagens. Quando alguém escrever pelo formulário de contacto do site, a mensagem aparece aqui.</div>`
+    : !rows.length ? `<div class="empty">Nenhuma mensagem corresponde à pesquisa.</div>`
+    : `<table class="rtable"><thead><tr><th>Remetente</th><th>Assunto</th><th>Recebida</th></tr></thead><tbody>${
+      rows.map(r=>`<tr data-id="${r.id}" class="${r.is_read?'':'unread'}"><td><button type="button" class="rowlink" aria-label="Abrir mensagem de ${esc(r.name)}">${r.is_read?'':'<span class="dot" aria-hidden="true"></span>'}${esc(r.name)}</button><div class="muted">${esc(r.organisation?r.organisation+' · ':'')}${esc(r.email)}</div></td>
+      <td data-label="Assunto">${esc(r.subject||'Sem assunto')}</td><td data-label="Recebida" class="nowrap">${esc(when(r.created_at))}</td></tr>`).join('')}</tbody></table>`;
+  wireRows($('#list'), openMessage);
+}
+async function openMessage(id){
+  const r=MSG.find(x=>x.id===id); if(!r) return; CURRENT=id;
+  const ids=msgFiltered().map(x=>x.id);
+  openDrawer('Mensagem', `<div class="detail">
+      <p class="lbl">De</p><p><b>${esc(r.name)}</b><br><a href="${esc(mailto(r.email,(r.subject||'A sua mensagem')+' | INOV HOLDING'))}">${esc(r.email)}</a></p>
+      <p class="lbl">Organização</p><p>${esc(r.organisation||'Não indicada')}</p>
+      <p class="lbl">Assunto</p><p>${esc(r.subject||'Sem assunto')}</p>
+      <p class="lbl">Recebida</p><p>${esc(whenFull(r.created_at))}</p>
+      <p class="lbl">Mensagem</p><p class="msg">${esc(r.message)}</p></div>`,
+    `<button class="btn danger" id="d-del">Apagar</button><span class="grow"></span>${ids.includes(id)?navFoot(ids,id):''}<a class="btn" href="${esc(mailto(r.email,(r.subject||'A sua mensagem')+' | INOV HOLDING'))}">Responder por e-mail</a>`);
+  $('#drawerFoot').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go&&openMessage(+b.dataset.go));
+  $('#d-del').onclick=async()=>{
+    if(!confirm(`Apagar a mensagem de ${r.name}?\n\nEsta acção não pode ser desfeita.`)) return;
+    try{ await api('/admin/messages/'+r.id,{method:'DELETE'}); MSG=MSG.filter(x=>x.id!==r.id); closeDrawer(); drawMessages(); refreshBadges(); toast('Mensagem apagada'); }catch{ toast('Não foi possível apagar',true); }
+  };
+  if(!r.is_read){ try{ await api('/admin/messages/'+r.id,{method:'PATCH',body:JSON.stringify({is_read:1})}); r.is_read=1; drawMessages(); refreshBadges(); }catch{} }
 }
 
 /* APPLICATIONS */
+let APPS=[], AF={q:'',pos:'',st:''};
 async function renderApplications(v){
-  v.innerHTML=`<div class="head"><div><h1>Candidaturas</h1><div class="sub">Candidaturas submetidas na página de Carreiras</div></div></div><div id="list"></div>`;
-  const rows = await api('/admin/applications');
-  $('#list').innerHTML = rows.length ? `<table><thead><tr><th>Data</th><th>Nome</th><th>Vaga</th><th>CV</th><th></th></tr></thead><tbody>${
-    rows.map(r=>`<tr style="${r.is_read?'':'font-weight:600'}"><td>${esc(String(r.created_at).slice(0,16).replace('T',' '))} ${r.is_read?'':'<span class="pill new">nova</span>'}</td><td>${esc(r.name)}<div class="muted">${esc(r.email)}</div></td><td>${esc(r.position||'—')}</td><td>${r.cv?`<a href="/api/admin/applications/${r.id}/cv">Descarregar</a>`:'<span class="muted">—</span>'}</td>
-    <td class="actions"><button class="btn ghost sm" data-view="${r.id}">Ver</button> <button class="btn danger sm" data-del="${r.id}">Apagar</button></td></tr>`).join('')
-  }</tbody></table>` : `<div class="empty">Sem candidaturas.</div>`;
-  $('#list').querySelectorAll('[data-view]').forEach(b=>b.onclick=async()=>{
-    const r=rows.find(x=>x.id==b.dataset.view);
-    if(!r.is_read){ await api('/admin/applications/'+r.id,{method:'PATCH',body:JSON.stringify({is_read:1})}); refreshBadges(); }
-    openDrawer('Candidatura', `<div class="detail">
-      <p class="lbl">Candidato</p><p>${esc(r.name)} &lt;${esc(r.email)}&gt;</p>
-      <p class="lbl">Vaga</p><p>${esc(r.position||'—')}</p>
-      <p class="lbl">Link</p><p>${r.link?`<a href="${escUrl(r.link)}" target="_blank" rel="noopener noreferrer">${esc(r.link)}</a>`:'—'}</p>
-      <p class="lbl">CV</p><p>${r.cv?`<a href="/api/admin/applications/${r.id}/cv">Descarregar ficheiro</a>`:'— (sem ficheiro)'}</p>
-      <p class="lbl">Data</p><p>${esc(String(r.created_at).replace('T',' ').slice(0,19))}</p>
-      <p class="lbl">Mensagem</p><p style="white-space:pre-wrap">${esc(r.message)}</p></div>`,
-      `<a class="btn ghost" href="mailto:${esc(r.email)}">Contactar candidato</a>`);
-    renderTab();
-  });
-  $('#list').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>del('/admin/applications/'+b.dataset.del, ()=>{refreshBadges();renderTab();}));
+  v.innerHTML=`<div class="head"><div><h1>Candidaturas</h1><div class="sub" id="a-sub">Candidaturas submetidas na página de Carreiras</div></div></div>
+    <div class="filters"><input type="search" id="af-q" placeholder="Procurar por nome ou e-mail" aria-label="Procurar candidaturas" value="${esc(AF.q)}">
+    <select id="af-pos" aria-label="Filtrar por vaga"></select><select id="af-st" aria-label="Filtrar por estado"></select></div><div id="list"></div>`;
+  APPS = await api('/admin/applications');
+  $('#af-q').addEventListener('input', e=>{ AF.q=e.target.value; drawApplications(); });
+  $('#af-pos').addEventListener('change', e=>{ AF.pos=e.target.value; drawApplications(); });
+  $('#af-st').addEventListener('change', e=>{ AF.st=e.target.value; drawApplications(); });
+  drawApplications();
+}
+function appFiltered(){ const q=AF.q.trim().toLowerCase(); return APPS.filter(r=>(!AF.pos||vaga(r)===AF.pos)&&(!AF.st||stKey(r)===AF.st)&&(!q||(r.name+' '+r.email).toLowerCase().includes(q))); }
+function drawApplications(){
+  const count=(f)=>APPS.filter(f).length;
+  const vagas=[...new Set(APPS.map(vaga))].sort((a,b)=>a===SPONT?1:b===SPONT?-1:a.localeCompare(b,'pt'));
+  if(AF.pos && !vagas.includes(AF.pos)) AF.pos='';
+  $('#af-pos').innerHTML=`<option value="">Todas as vagas (${APPS.length})</option>`+vagas.map(p=>`<option value="${esc(p)}" ${AF.pos===p?'selected':''}>${esc(p)} (${count(r=>vaga(r)===p)})</option>`).join('');
+  $('#af-st').innerHTML=`<option value="">Todos os estados</option>`+STATUS.map(([k,l])=>`<option value="${k}" ${AF.st===k?'selected':''}>${esc(l)} (${count(r=>stKey(r)===k)})</option>`).join('');
+  const rows=appFiltered(), unread=APPS.filter(r=>!r.is_read).length;
+  $('#a-sub').textContent = APPS.length ? `${APPS.length} ${APPS.length===1?'candidatura':'candidaturas'}${unread?` · ${unread} por ler`:''}` : 'Candidaturas submetidas na página de Carreiras';
+  $('#list').innerHTML = !APPS.length ? `<div class="empty">Ainda não chegaram candidaturas. Quando alguém se candidatar na página de Carreiras do site, a candidatura aparece aqui.</div>`
+    : !rows.length ? `<div class="empty">Nenhuma candidatura corresponde aos filtros.</div>`
+    : `<table class="rtable"><thead><tr><th>Candidato</th><th>Vaga</th><th>Estado</th><th>Recebida</th><th>CV</th></tr></thead><tbody>${
+      rows.map(r=>`<tr data-id="${r.id}" class="${r.is_read?'':'unread'}"><td><button type="button" class="rowlink" aria-label="Abrir candidatura de ${esc(r.name)}">${r.is_read?'':'<span class="dot" aria-hidden="true"></span>'}${esc(r.name)}</button><div class="muted">${esc(r.email)}</div></td>
+      <td data-label="Vaga">${esc(vaga(r))}</td><td data-label="Estado">${pill(stKey(r))}</td><td data-label="Recebida" class="nowrap">${esc(when(r.created_at))}</td>
+      <td data-label="CV" class="nowrap">${r.cv?(isPdf(r)?`<a href="${cvUrl(r,1)}" target="_blank" rel="noopener" aria-label="Abrir CV de ${esc(r.name)}">Abrir</a> · `:'')+`<a href="${cvUrl(r)}" aria-label="Descarregar CV de ${esc(r.name)}">Descarregar</a>`:'<span class="muted">Sem CV</span>'}</td></tr>`).join('')}</tbody></table>`;
+  wireRows($('#list'), openApplication);
+}
+async function openApplication(id){
+  const r=APPS.find(x=>x.id===id); if(!r) return; CURRENT=id;
+  const ids=appFiltered().map(x=>x.id), subj=(r.position&&r.position.trim()?'Candidatura a '+r.position:'A sua candidatura')+' | INOV HOLDING';
+  openDrawer(r.name, `<div class="detail">
+      <p class="lbl">Vaga</p><p>${esc(vaga(r))}</p>
+      <label class="lbl" for="d-st">Estado</label><select id="d-st">${STATUS.map(([k,l])=>`<option value="${k}" ${stKey(r)===k?'selected':''}>${esc(l)}</option>`).join('')}</select>
+      <p class="lbl">Contacto</p><p><a href="${esc(mailto(r.email,subj))}">${esc(r.email)}</a></p>
+      <p class="lbl">Portefólio / LinkedIn</p><p>${r.link?`<a href="${escUrl(r.link)}" target="_blank" rel="noopener noreferrer">${esc(r.link)}</a>`:'Não indicado'}</p>
+      <p class="lbl">CV</p><p>${r.cv?(isPdf(r)?`<a class="btn ghost sm" href="${cvUrl(r,1)}" target="_blank" rel="noopener">Abrir CV</a> `:'')+`<a class="btn ghost sm" href="${cvUrl(r)}">Descarregar CV</a>`:'Não enviado'}</p>
+      <p class="lbl">Recebida</p><p>${esc(whenFull(r.created_at))}</p>
+      <p class="lbl">Mensagem</p><p class="msg">${esc(r.message)}</p>
+      <label class="lbl" for="d-notes">Notas internas</label><textarea id="d-notes" rows="4" placeholder="Impressões, entrevista, próximos passos. Só a equipa vê.">${esc(r.notes||'')}</textarea>
+      <div class="notes-row"><span class="muted" id="d-notes-st" role="status"></span><button class="btn ghost sm" id="d-notes-save" disabled>Guardar notas</button></div></div>`,
+    `<button class="btn danger" id="d-del">Apagar</button><span class="grow"></span>${ids.includes(id)?navFoot(ids,id):''}<a class="btn" href="${esc(mailto(r.email,subj))}">Responder por e-mail</a>`);
+  $('#drawerFoot').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go&&openApplication(+b.dataset.go));
+  $('#d-st').onchange=async e=>{
+    const k=e.target.value;
+    try{ await api('/admin/applications/'+r.id,{method:'PATCH',body:JSON.stringify({status:k})}); r.status=k; drawApplications(); toast('Estado: '+stLabel(k)); }
+    catch{ e.target.value=stKey(r); toast('Não foi possível mudar o estado',true); }
+  };
+  const ta=$('#d-notes'), sv=$('#d-notes-save');
+  ta.oninput=()=>{ sv.disabled = ta.value===(r.notes||''); $('#d-notes-st').textContent = sv.disabled?'':'Alterações por guardar'; };
+  sv.onclick=async()=>{
+    try{ await api('/admin/applications/'+r.id,{method:'PATCH',body:JSON.stringify({notes:ta.value})}); r.notes=ta.value; sv.disabled=true; $('#d-notes-st').textContent='Notas guardadas'; }
+    catch{ toast('Não foi possível guardar as notas',true); }
+  };
+  $('#d-del').onclick=async()=>{
+    if(!confirm(`Apagar a candidatura de ${r.name}?\n\nO CV também é apagado. Esta acção não pode ser desfeita.`)) return;
+    try{ await api('/admin/applications/'+r.id,{method:'DELETE'}); APPS=APPS.filter(x=>x.id!==r.id); closeDrawer(); drawApplications(); refreshBadges(); toast('Candidatura apagada'); }catch{ toast('Não foi possível apagar',true); }
+  };
+  if(!r.is_read){ try{ await api('/admin/applications/'+r.id,{method:'PATCH',body:JSON.stringify({is_read:1})}); r.is_read=1; drawApplications(); refreshBadges(); }catch{} }
 }
 
 /* ACCOUNT */
 function renderAccount(v){
-  v.innerHTML=`<div class="head"><div><h1>Conta</h1><div class="sub">Alterar palavra-passe de administrador</div></div></div>
-    <div class="field-group" style="max-width:420px">
-      <label>Palavra-passe actual</label><input id="a-cur" type="password">
-      <label>Nova palavra-passe (mín. 8 caracteres)</label><input id="a-new" type="password">
-      <label>Confirmar nova palavra-passe</label><input id="a-conf" type="password">
-      <button class="btn" id="a-save" style="margin-top:16px">Actualizar palavra-passe</button>
-    </div>`;
-  $('#a-save').onclick=async()=>{
+  v.innerHTML=`<div class="head"><div><h1>Conta</h1><div class="sub">Alterar a palavra-passe de acesso ao painel</div></div></div>
+    <form class="field-group" style="max-width:420px" id="a-form">
+      <label for="a-cur">Palavra-passe actual</label><input id="a-cur" type="password" autocomplete="current-password" required>
+      <label for="a-new">Nova palavra-passe (mín. 8 caracteres)</label><input id="a-new" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="a-conf">Confirmar nova palavra-passe</label><input id="a-conf" type="password" autocomplete="new-password" minlength="8" required>
+      <button class="btn" type="submit" style="margin-top:16px">Actualizar palavra-passe</button>
+    </form>`;
+  $('#a-form').onsubmit=async e=>{
+    e.preventDefault();
     if(val('a-new')!==val('a-conf')) return toast('As palavras-passe não coincidem',true);
     try{ await api('/admin/password',{method:'POST',body:JSON.stringify({current:val('a-cur'),next:val('a-new')})}); toast('Palavra-passe actualizada'); $('#a-cur').value=$('#a-new').value=$('#a-conf').value=''; }
     catch(err){ toast(err.message==='wrong_password'?'Palavra-passe actual incorrecta':err.message==='weak_password'?'Mínimo 8 caracteres':'Erro',true); }
   };
 }
 
-async function del(path, after){ if(!confirm('Apagar definitivamente?')) return; try{ await api(path,{method:'DELETE'}); toast('Apagado'); after&&after(); }catch{ toast('Erro ao apagar',true); } }
+/* Actualização automática: contadores, título do separador e lista, a cada minuto. */
+let LAST_UNREAD=null;
+setInterval(async()=>{
+  if($('#app').classList.contains('hidden') || document.hidden) return;
+  await refreshBadges();
+  const s=STATE.stats; if(!s) return;
+  const tot=(s.unreadMessages||0)+(s.unreadApplications||0);
+  if(LAST_UNREAD!==null && tot>LAST_UNREAD && !$('#drawer').classList.contains('open') && (TAB==='applications'||TAB==='messages')) renderTab();
+  LAST_UNREAD=tot;
+}, 60000);
 
 boot();
 </script>

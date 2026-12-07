@@ -163,6 +163,9 @@ async function migrate() {
   await addColumnIfMissing('companies', 'desc_pt', 'TEXT');
   await addColumnIfMissing('companies', 'services_en', 'TEXT');
   await addColumnIfMissing('companies', 'services_pt', 'TEXT');
+  // Triagem de candidaturas no painel (estado + notas internas).
+  await addColumnIfMissing('applications', 'status', "VARCHAR(20) DEFAULT 'por_analisar'");
+  await addColumnIfMissing('applications', 'notes', 'TEXT');
 }
 
 // Adds a column only when it is missing — safe to run on every boot, on a

@@ -1866,10 +1866,17 @@ function renderArticle(id){
   if(body) body.innerHTML = ((p.body && (p.body[lg]||p.body.en)) || []).map(t=>`<p>${esc(t)}</p>`).join('');
   document.title = pick(p.title,lg)+' | INOV HOLDING';
 }
-/* Formulários: enviam para /enviar.php (Microsoft 365 via Graph). Se o envio
-   automático não estiver disponível, abre-se uma mensagem já preenchida no
-   programa de e-mail do visitante, para que nenhum contacto se perca. */
+/* Formulários: vão primeiro para o painel da INOV (painel.inovholding.com,
+   onde ficam guardados com o CV). Se o painel não responder, seguem por
+   /enviar.php (Microsoft 365 via Graph); se também falhar, abre-se uma mensagem
+   já preenchida no programa de e-mail do visitante, para que nenhum contacto se perca. */
 const MAIL_TO = 'geral@inovholding.com';
+const PAINEL_API = 'https://painel.inovholding.com/api/';
+async function postForm(url, data){
+  const res = await fetch(url, { method:'POST', body:data, headers:{ 'Accept':'application/json' } });
+  const j = await res.json().catch(()=>({}));
+  if(!res.ok || !j.ok) throw new Error(j.motivo || j.error || 'falha');
+}
 function mailtoFallback(f, type, lang){
   const v = n => { const el=f.querySelector('[name="'+n+'"]'); return el ? String(el.value||'').trim() : ''; };
   const pt = lang==='pt';
@@ -1909,9 +1916,8 @@ async function submitForm(ev, type, lang){
   data.append('tipo', type);
   data.append('lang', lang);
   try{
-    const res = await fetch('/enviar.php', { method:'POST', body:data, headers:{ 'Accept':'application/json' } });
-    const j = await res.json().catch(()=>({}));
-    if(!res.ok || !j.ok) throw new Error(j.motivo || 'falha');
+    try{ await postForm(PAINEL_API + (type==='application' ? 'applications' : 'messages'), data); }
+    catch(e1){ await postForm('/enviar.php', data); }
     const okMsg = (ok[lang]||ok.en)[type];
     if(btn) btn.textContent = okMsg;
     live.textContent = okMsg;

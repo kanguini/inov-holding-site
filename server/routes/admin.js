@@ -4,7 +4,9 @@
 import { Router } from 'express';
 import { q, one, getSetting, setSetting } from '../db.js';
 import { login, setAuthCookie, clearAuthCookie, requireAuth, changePassword } from '../auth.js';
-import { uploadImage, publicUrl } from '../upload.js';
+import { uploadImage, publicUrl, CV_DIR } from '../upload.js';
+import path from 'path';
+import fs from 'fs';
 import { rateLimit } from '../security.js';
 
 const router = Router();
@@ -218,8 +220,28 @@ router.patch('/applications/:id', async (req, res) => {
   res.json({ ok: true });
 });
 
+// Caminho seguro do CV na pasta privada (só o nome do ficheiro, nunca ../).
+function cvPath(cv) {
+  const name = path.basename(String(cv || ''));
+  if (!name || name.startsWith('.')) return null;
+  return path.join(CV_DIR, name);
+}
+
+router.get('/applications/:id/cv', async (req, res) => {
+  const row = await one('SELECT name, cv FROM applications WHERE id=?', [req.idNum]);
+  const file = row && cvPath(row.cv);
+  if (!file || !fs.existsSync(file)) return res.status(404).json({ error: 'not_found' });
+  const ext = path.extname(file).toLowerCase();
+  const nice = `CV ${String(row.name || 'candidato').replace(/[^\p{L}\p{N} ._-]/gu, '').trim().slice(0, 80) || 'candidato'}${ext}`;
+  res.setHeader('Cache-Control', 'no-store');
+  res.download(file, nice);
+});
+
 router.delete('/applications/:id', async (req, res) => {
+  const row = await one('SELECT cv FROM applications WHERE id=?', [req.idNum]);
   await q('DELETE FROM applications WHERE id=?', [req.idNum]);
+  const file = row && cvPath(row.cv);
+  if (file) fs.promises.unlink(file).catch(() => {});
   res.json({ ok: true });
 });
 

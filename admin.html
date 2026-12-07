@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>INOV Holding — Administração</title>
-<link rel="icon" href="favicon.svg">
+<title>Painel | INOV HOLDING</title>
+<link rel="icon" href="/favicon.svg">
 <style>
   :root{
     --navy:#002F55; --navy-2:#0A4575; --cream:#FBFAF5; --ink:#1B2733;
@@ -108,7 +108,7 @@
 <!-- LOGIN -->
 <div id="login" class="login-wrap">
   <form class="login-card" id="loginForm">
-    <div class="brand"><span class="mark">I</span><div><b>INOV HOLDING</b><span>Administração</span></div></div>
+    <div class="brand"><span class="mark">I</span><div><b>INOV HOLDING</b><span>Painel</span></div></div>
     <label for="li-email">E-mail</label>
     <input id="li-email" type="email" autocomplete="username" required>
     <label for="li-pass">Palavra-passe</label>
@@ -121,18 +121,13 @@
 <!-- APP -->
 <div id="app" class="shell hidden">
   <aside>
-    <div class="brand"><span class="mark">I</span><div><b>INOV</b><span>Admin</span></div></div>
+    <div class="brand"><span class="mark">I</span><div><b>INOV HOLDING</b><span>Painel</span></div></div>
     <nav class="side" id="tabs">
-      <button data-tab="overview" class="active">Visão geral</button>
-      <button data-tab="publications">Publicações</button>
-      <button data-tab="positions">Carreiras</button>
-      <button data-tab="companies">Empresas</button>
-      <button data-tab="media">Imagens</button>
+      <button data-tab="applications" class="active">Candidaturas <span class="badge hidden" id="b-app">0</span></button>
       <button data-tab="messages">Mensagens <span class="badge hidden" id="b-msg">0</span></button>
-      <button data-tab="applications">Candidaturas <span class="badge hidden" id="b-app">0</span></button>
       <button data-tab="account">Conta</button>
     </nav>
-    <div class="foot">Sessão: <span id="who">—</span><br><a id="logout">Terminar sessão</a> · <a href="/" target="_blank">Ver site →</a></div>
+    <div class="foot">Sessão: <span id="who">—</span><br><a id="logout">Terminar sessão</a> · <a href="https://inovholding.com" target="_blank" rel="noopener">Ver site →</a></div>
   </aside>
   <main id="view"></main>
 </div>
@@ -177,7 +172,7 @@ $('#loginForm').addEventListener('submit', async e=>{
 $('#logout').addEventListener('click', async()=>{ await api('/admin/logout',{method:'POST'}); show('login'); });
 
 /* ── Tabs ── */
-let TAB='overview';
+let TAB='applications';
 $('#tabs').addEventListener('click', e=>{ const b=e.target.closest('button[data-tab]'); if(!b) return; TAB=b.dataset.tab; [...$('#tabs').children].forEach(x=>x.classList.toggle('active',x===b)); renderTab(); });
 
 async function boot(){
@@ -430,7 +425,7 @@ async function renderApplications(v){
   v.innerHTML=`<div class="head"><div><h1>Candidaturas</h1><div class="sub">Candidaturas submetidas na página de Carreiras</div></div></div><div id="list"></div>`;
   const rows = await api('/admin/applications');
   $('#list').innerHTML = rows.length ? `<table><thead><tr><th>Data</th><th>Nome</th><th>Vaga</th><th>CV</th><th></th></tr></thead><tbody>${
-    rows.map(r=>`<tr style="${r.is_read?'':'font-weight:600'}"><td>${esc(String(r.created_at).slice(0,16).replace('T',' '))} ${r.is_read?'':'<span class="pill new">nova</span>'}</td><td>${esc(r.name)}<div class="muted">${esc(r.email)}</div></td><td>${esc(r.position||'—')}</td><td>${r.cv?`<a href="${esc(r.cv)}" target="_blank">Descarregar</a>`:'<span class="muted">—</span>'}</td>
+    rows.map(r=>`<tr style="${r.is_read?'':'font-weight:600'}"><td>${esc(String(r.created_at).slice(0,16).replace('T',' '))} ${r.is_read?'':'<span class="pill new">nova</span>'}</td><td>${esc(r.name)}<div class="muted">${esc(r.email)}</div></td><td>${esc(r.position||'—')}</td><td>${r.cv?`<a href="/api/admin/applications/${r.id}/cv">Descarregar</a>`:'<span class="muted">—</span>'}</td>
     <td class="actions"><button class="btn ghost sm" data-view="${r.id}">Ver</button> <button class="btn danger sm" data-del="${r.id}">Apagar</button></td></tr>`).join('')
   }</tbody></table>` : `<div class="empty">Sem candidaturas.</div>`;
   $('#list').querySelectorAll('[data-view]').forEach(b=>b.onclick=async()=>{
@@ -440,7 +435,7 @@ async function renderApplications(v){
       <p class="lbl">Candidato</p><p>${esc(r.name)} &lt;${esc(r.email)}&gt;</p>
       <p class="lbl">Vaga</p><p>${esc(r.position||'—')}</p>
       <p class="lbl">Link</p><p>${r.link?`<a href="${escUrl(r.link)}" target="_blank" rel="noopener noreferrer">${esc(r.link)}</a>`:'—'}</p>
-      <p class="lbl">CV</p><p>${r.cv?`<a href="${esc(r.cv)}" target="_blank">Descarregar ficheiro</a>`:'— (sem ficheiro)'}</p>
+      <p class="lbl">CV</p><p>${r.cv?`<a href="/api/admin/applications/${r.id}/cv">Descarregar ficheiro</a>`:'— (sem ficheiro)'}</p>
       <p class="lbl">Data</p><p>${esc(String(r.created_at).replace('T',' ').slice(0,19))}</p>
       <p class="lbl">Mensagem</p><p style="white-space:pre-wrap">${esc(r.message)}</p></div>`,
       `<a class="btn ghost" href="mailto:${esc(r.email)}">Contactar candidato</a>`);

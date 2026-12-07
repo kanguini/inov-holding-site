@@ -2,7 +2,7 @@
 import { Router } from 'express';
 import { q, getSetting } from '../db.js';
 import { shapePublication, shapeCompany, shapePosition } from '../shape.js';
-import { uploadCv, uploadNone, publicUrl } from '../upload.js';
+import { uploadCv, uploadNone } from '../upload.js';
 import { notify } from '../email.js';
 import { rateLimit } from '../security.js';
 
@@ -78,7 +78,7 @@ router.post('/applications', formLimit, (req, res) => {
       const email = clean(b.email, 200);
       const message = clean(b.message, 5000);
       if (!name || !isEmail(email) || !message) return res.status(400).json({ error: 'invalid_input' });
-      const cv = req.file ? publicUrl(req.file.filename) : null;
+      const cv = req.file ? req.file.filename : null; // nome na pasta privada CV_DIR
       await q(
         'INSERT INTO applications (name, email, position, link, message, cv) VALUES (?,?,?,?,?,?)',
         [name, email, clean(b.position, 300), clean(b.link, 500), message, cv]
@@ -88,7 +88,7 @@ router.post('/applications', formLimit, (req, res) => {
         `Email: ${email}`,
         `Vaga: ${clean(b.position, 300) || '—'}`,
         `Link: ${clean(b.link, 500) || '—'}`,
-        `CV: ${cv || '— (sem ficheiro)'}`,
+        `CV: ${cv ? 'anexado (ver no painel)' : '— (sem ficheiro)'}`,
         '',
         message,
       ]);

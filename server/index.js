@@ -24,6 +24,27 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // Hostinger serves behind a reverse proxy
 app.use(securityHeaders);
+
+// Modo painel (painel.inovholding.com): o site público continua estático em
+// inovholding.com; esta app serve só o painel e a API dos formulários.
+const PANEL_ONLY = String(process.env.PANEL_ONLY || '') === '1';
+if (PANEL_ONLY) app.use((req, res, next) => { res.setHeader('X-Robots-Tag', 'noindex, nofollow'); next(); });
+
+// CORS só para os dois formulários públicos, só a partir das origens do site.
+const SITE_ORIGINS = String(process.env.SITE_ORIGINS || 'https://inovholding.com,https://www.inovholding.com')
+  .split(',').map((s) => s.trim()).filter(Boolean);
+app.use(['/api/messages', '/api/applications'], (req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && SITE_ORIGINS.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Accept');
+    res.setHeader('Access-Control-Max-Age', '600');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  next();
+});
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -31,7 +52,13 @@ app.use(cookieParser());
 // The database comes up asynchronously. Until it does, answer API calls with a
 // clear 503 instead of throwing — the public site falls back to its built-in
 // content and keeps working.
-app.use('/api', (req, res, next) => {
+// A Hostinger adormece e acorda o processo: o primeiro pedido pode chegar antes
+// da BD. Espera-se até 8 s em vez de recusar logo, para não perder uma
+// candidatura enviada nesse momento.
+app.use('/api', async (req, res, next) => {
+  for (let waited = 0; !dbReady() && waited < 8000; waited += 100) {
+    await new Promise((r) => setTimeout(r, 100));
+  }
   if (dbReady()) return next();
   res.status(503).json({ error: 'database_unavailable', detail: 'The service is starting up. Try again shortly.' });
 });
@@ -66,6 +93,14 @@ app.use((req, res, next) => {
   }
   next();
 });
+
+if (PANEL_ONLY) {
+  // Só o painel: admin.html (autónomo, CSS/JS em linha) + favicon.
+  app.get(['/', '/admin.html'], (req, res) => res.redirect(302, '/admin'));
+  app.get('/admin', (req, res) => { res.setHeader('Cache-Control', 'no-store'); res.sendFile(path.join(ROOT, 'admin.html')); });
+  app.get('/favicon.svg', (req, res) => res.sendFile(path.join(ROOT, 'favicon.svg')));
+  app.use((req, res) => res.status(404).type('text/plain').send('Não encontrado'));
+}
 
 // Static frontend assets
 app.use(express.static(STATIC, { index: false, maxAge: '1h' }));

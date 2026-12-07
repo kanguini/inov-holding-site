@@ -14,6 +14,20 @@ export const UPLOAD_DIR = process.env.UPLOAD_DIR
   : path.join(__dirname, '..', 'uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
+// CVs são dados pessoais: ficam numa pasta PRIVADA, fora de /uploads (que é
+// pública), e só se descarregam pelo painel com sessão iniciada
+// (GET /api/admin/applications/:id/cv). Em produção, CV_DIR aponta para fora da
+// árvore publicada, para sobreviver às publicações.
+export const CV_DIR = process.env.CV_DIR
+  ? path.resolve(process.env.CV_DIR)
+  : path.join(__dirname, '..', 'cv-privado');
+fs.mkdirSync(CV_DIR, { recursive: true });
+
+const randomName = (file) => {
+  const ext = path.extname(file.originalname).toLowerCase().slice(0, 12);
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}${ext}`;
+};
+
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, UPLOAD_DIR),
   filename: (req, file, cb) => {
@@ -23,9 +37,13 @@ const storage = multer.diskStorage({
   },
 });
 
-// CVs: documents only, 8 MB.
+// CVs: documents only, 8 MB, private folder.
+const cvStorage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, CV_DIR),
+  filename: (req, file, cb) => cb(null, randomName(file)),
+});
 export const uploadCv = multer({
-  storage,
+  storage: cvStorage,
   limits: { fileSize: 8 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
     const ok = /\.(pdf|doc|docx)$/i.test(file.originalname);

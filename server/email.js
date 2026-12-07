@@ -17,7 +17,8 @@ function getTransporter() {
   return transporter;
 }
 
-export async function notify(subject, lines) {
+// opts.replyTo: responder ao alerta vai directo para quem escreveu.
+export async function notify(subject, lines, opts = {}) {
   const body = Array.isArray(lines) ? lines.join('\n') : String(lines || '');
   const t = getTransporter();
   if (!t) {
@@ -30,6 +31,7 @@ export async function notify(subject, lines) {
       to: process.env.MAIL_TO || process.env.MAIL_FROM || process.env.SMTP_USER,
       subject,
       text: body,
+      ...(opts.replyTo ? { replyTo: opts.replyTo } : {}),
     });
     return true;
   } catch (err) {

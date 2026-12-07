@@ -14,6 +14,8 @@ const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const isBot = (b) => String((b || {}).company_website || '').trim() !== '';
 // Cap form submissions per IP.
 const formLimit = rateLimit({ windowMs: 60_000, max: 5 });
+const PAINEL_URL = process.env.PAINEL_URL || 'https://painel.inovholding.com/admin';
+const ou = (v) => v || '(não indicado)';
 
 // Single bootstrap call the frontend uses to populate window.INOV.
 router.get('/content', async (req, res) => {
@@ -49,14 +51,19 @@ router.post('/messages', formLimit, uploadNone, async (req, res) => {
       'INSERT INTO messages (name, email, organisation, subject, message) VALUES (?,?,?,?,?)',
       [name, email, clean(b.organisation, 200), clean(b.subject, 200), message]
     );
-    notify(`Nova mensagem de contacto — ${name}`, [
+    notify(`Nova mensagem do site: ${name}`, [
+      'Chegou uma nova mensagem pelo formulário de contacto de inovholding.com.',
+      '',
       `Nome: ${name}`,
-      `Email: ${email}`,
-      `Organização: ${clean(b.organisation, 200) || '—'}`,
-      `Assunto: ${clean(b.subject, 200) || '—'}`,
+      `E-mail: ${email}`,
+      `Organização: ${ou(clean(b.organisation, 200))}`,
+      `Assunto: ${ou(clean(b.subject, 200))}`,
       '',
       message,
-    ]);
+      '',
+      `Ver no painel: ${PAINEL_URL}`,
+      'Pode responder directamente a este e-mail.',
+    ], { replyTo: email });
     res.json({ ok: true });
   } catch (err) {
     console.error('[api] /messages', err);
@@ -83,15 +90,20 @@ router.post('/applications', formLimit, (req, res) => {
         'INSERT INTO applications (name, email, position, link, message, cv) VALUES (?,?,?,?,?,?)',
         [name, email, clean(b.position, 300), clean(b.link, 500), message, cv]
       );
-      notify(`Nova candidatura — ${name}`, [
+      notify(`Nova candidatura: ${clean(b.position, 300) || 'candidatura espontânea'} (${name})`, [
+        'Chegou uma nova candidatura pela página de Carreiras de inovholding.com.',
+        '',
         `Nome: ${name}`,
-        `Email: ${email}`,
-        `Vaga: ${clean(b.position, 300) || '—'}`,
-        `Link: ${clean(b.link, 500) || '—'}`,
-        `CV: ${cv ? 'anexado (ver no painel)' : '— (sem ficheiro)'}`,
+        `E-mail: ${email}`,
+        `Vaga: ${ou(clean(b.position, 300)) === '(não indicado)' ? 'candidatura espontânea' : clean(b.position, 300)}`,
+        `Portefólio / LinkedIn: ${ou(clean(b.link, 500))}`,
+        `CV: ${cv ? 'enviado (descarregue no painel)' : 'não enviado'}`,
         '',
         message,
-      ]);
+        '',
+        `Ver no painel: ${PAINEL_URL}`,
+        'Pode responder directamente a este e-mail.',
+      ], { replyTo: email });
       res.json({ ok: true });
     } catch (err) {
       console.error('[api] /applications', err);

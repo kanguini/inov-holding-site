@@ -319,7 +319,7 @@ header.home.has-cover .hero-cover .cover-tag{display:none}
 .company-card{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--white);overflow:hidden;transition:border-color .35s,box-shadow .35s,transform .35s}
 .company-card:hover{border-color:var(--brand);box-shadow:0 18px 40px rgba(0,0,0,.06);transform:translateY(-3px)}
 .cc-media{height:180px;display:flex;align-items:center;justify-content:center;background:var(--cream);border-bottom:1px solid var(--line);overflow:hidden}
-.cc-media img{max-width:70%;max-height:64%;width:auto;height:auto;object-fit:contain}
+.cc-media img{max-width:58%;max-height:42%;width:auto;height:auto;object-fit:contain}
 .cc-media--placeholder{background:linear-gradient(135deg,var(--brand) 0%,rgba(0,0,0,.78) 100%)}
 .cc-media--placeholder span{font-family:var(--head);font-weight:700;font-size:1.7rem;letter-spacing:-.01em;color:#fff}
 .cc-body{display:flex;flex-direction:column;gap:.9rem;padding:1.8rem}
@@ -1614,22 +1614,22 @@ const INOV = {
     sectors: { infrastructure:null, finance:null, creative:null } // by sector order
   },
   companies: [
-    { name:'Meteoro', word:'Meteoro', color:'#C8102E', url:'https://meteoro24.com/', cap:{en:'Infrastructure & Logistics', pt:'Infra-estrutura & Logística'},
+    { name:'Meteoro', word:'Meteoro', logo:'/empresas/meteoro.webp', color:'#C8102E', url:'https://meteoro24.com/', cap:{en:'Infrastructure & Logistics', pt:'Infra-estrutura & Logística'},
       desc:{en:'Construction, logistics, transport and facilities management, for the group’s own platforms and for external clients.', pt:'Construção, logística, transporte e gestão de instalações, para as plataformas do grupo e para clientes externos.'},
       services:{en:['Civil construction','Logistics and transport','Facilities management'], pt:['Construção civil','Logística e transporte','Gestão de instalações']} },
-    { name:'Hexa', word:'Hexa', color:'#1D4ED8', url:'https://hexa.ao/', cap:{en:'Insurance Brokerage', pt:'Corretagem de Seguros'},
+    { name:'Hexa', word:'Hexa', logo:'/empresas/hexa.webp', color:'#1D4ED8', url:'https://hexa.ao/', cap:{en:'Insurance Brokerage', pt:'Corretagem de Seguros'},
       desc:{en:'An insurance broker licensed and supervised by ARSEG. It analyses, structures and negotiates cover on its clients’ behalf.', pt:'Corretora de seguros licenciada e supervisionada pela ARSEG. Analisa, estrutura e negoceia coberturas em nome dos seus clientes.'},
       services:{en:['Insurance brokerage','Risk advisory','Claims management'], pt:['Corretagem de seguros','Consultoria de risco','Gestão de sinistros']} },
-    { name:'Adventure', word:'Adventure', color:'#0EA5A4', url:'https://adventure.ao/', cap:{en:'Communication & Events', pt:'Comunicação & Eventos'},
+    { name:'Adventure', word:'Adventure', logo:'/empresas/adventure.svg', color:'#0EA5A4', url:'https://adventure.ao/', cap:{en:'Communication & Events', pt:'Comunicação & Eventos'},
       desc:{en:'Corporate communication and events, from strategy through to production on the ground.', pt:'Comunicação e eventos corporativos, da estratégia à produção no terreno.'},
       services:{en:['Corporate events','Brand activations','Strategic communication'], pt:['Eventos corporativos','Activações de marca','Comunicação estratégica']} },
-    { name:'Factory Ideas', word:'Factory Ideas', color:'#F59E0B', url:'https://www.factoryideas.ao/', cap:{en:'Graphic Production', pt:'Produção Gráfica'},
+    { name:'Factory Ideas', word:'Factory Ideas', logo:'/empresas/factory-ideas.webp', color:'#F59E0B', url:'https://www.factoryideas.ao/', cap:{en:'Graphic Production', pt:'Produção Gráfica'},
       desc:{en:'Graphic production and stand construction, turning brand ideas into physical presence.', pt:'Produção gráfica e construção de stands, transformando ideias de marca em presença física.'},
       services:{en:['Graphic production','Stand construction','Joinery and furniture'], pt:['Produção gráfica','Construção de stands','Carpintaria e mobiliário']} },
-    { name:'Holborn', word:'Holborn', color:'#ed0202', url:'https://holborn.ao/', cap:{en:'Industrial Solutions, Supply & Logistics', pt:'Soluções Industriais, Fornecimento e Logística'},
+    { name:'Holborn', word:'Holborn', logo:'/empresas/holborn.svg', color:'#ed0202', url:'https://holborn.ao/', cap:{en:'Industrial Solutions, Supply & Logistics', pt:'Soluções Industriais, Fornecimento e Logística'},
       desc:{en:'Steel structures, metalwork, supply and logistics for industry and the oil and gas sector, with joinery and furniture as a complementary line.', pt:'Estruturas metálicas, serralharia, fornecimento e logística para a indústria e o sector petrolífero, com carpintaria e mobiliário como linha complementar.'},
       services:{en:['Steel structures','Metalwork','Supply and logistics','Joinery and furniture'], pt:['Construções metálicas','Serralharia','Fornecimento e logística','Carpintaria e mobiliário']} },
-    { name:'Kaventrix', word:'Kaventrix', color:'#7F55CC', url:'https://kaventrix.ao/', cap:{en:'Technology', pt:'Tecnologia'},
+    { name:'Kaventrix', word:'Kaventrix', logo:'/empresas/kaventrix.svg', color:'#7F55CC', url:'https://kaventrix.ao/', cap:{en:'Technology', pt:'Tecnologia'},
       desc:{en:'Technology consulting and integration: infrastructure, systems, equipment, cybersecurity and digital transformation.', pt:'Consultoria e integração tecnológica: infra-estruturas, sistemas, equipamentos, cibersegurança e transformação digital.'},
       services:{en:['Technology infrastructure','Systems integration','IT consulting','Cybersecurity'], pt:['Infra-estruturas tecnológicas','Integração de sistemas','Consultoria tecnológica','Cibersegurança']} }
   ],
@@ -1648,7 +1648,7 @@ function renderCompanies(){
       const brand = esc(c.color||'#002F55');
       const name = esc(c.name);
       const media = c.logo
-        ? `<div class="cc-media"><img src="${escUrl(c.logo)}" alt="${name}"></div>`
+        ? `<div class="cc-media"><img src="${escUrl(c.logo)}" alt="${name}" loading="lazy" decoding="async"></div>`
         : `<div class="cc-media cc-media--placeholder" style="--brand:${brand}"><span>${esc(c.word||c.name)}</span></div>`;
       const cap = c.cap ? `<span class="cc-cap">${esc(pick(c.cap,lg))}</span>` : '';
       const desc = (c.desc && pick(c.desc,lg)) ? `<p class="cc-desc">${esc(pick(c.desc,lg))}</p>` : '';

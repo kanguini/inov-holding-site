@@ -111,22 +111,30 @@
   .m-only{display:none!important}
   /* Tablet: menu lateral mais estreito */
   @media(max-width:1000px){.shell{grid-template-columns:200px 1fr}main{padding:26px 24px}}
-  /* Telemóvel: sem menu em cima; menu numa barra fixa em baixo */
+  .nav-toggle,.nav-close{display:none;background:transparent;border:0;cursor:pointer;align-items:center;justify-content:center;border-radius:10px}
+  .nav-bg{display:none}
+  /* Telemóvel: o menu lateral recolhe; abre-se pelo botão junto ao logótipo */
   @media(max-width:600px){
     .shell{grid-template-columns:1fr}
     .m-only{display:flex!important}
-    .m-brand{align-items:center;gap:10px;padding:18px 20px 0}
+    .m-brand{align-items:center;gap:10px;padding:14px 12px 0 20px;margin-bottom:6px}
     .m-brand .mark{width:28px;height:28px;flex-basis:28px}
     .m-brand b{font-size:14px}
-    aside{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:6px 6px calc(6px + env(safe-area-inset-bottom));flex-direction:row;box-shadow:0 -8px 24px rgba(0,47,85,.18)}
-    aside > .brand,aside .foot{display:none}
-    nav.side{margin:0;flex-direction:row;gap:4px;flex:1}
-    nav.side button{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:6px 4px;font-size:12.5px;text-align:center;border-radius:10px}
-    nav.side button .badge{font-size:10px;padding:0 7px;min-width:18px;line-height:16px}
-    main{padding:16px 20px calc(92px + env(safe-area-inset-bottom));max-height:none;overflow:visible}
-    main{min-width:0}
+    .nav-toggle{display:inline-flex;margin-left:auto;width:44px;height:44px;color:var(--navy);position:relative}
+    .nav-toggle:hover{background:#fff}
+    .nav-toggle .badge{position:absolute;top:4px;right:2px;background:var(--accent);color:#3a2c08;border-radius:20px;font-size:10px;font-weight:700;padding:0 6px;line-height:16px}
+    aside{position:fixed;top:0;left:0;bottom:0;width:min(280px,84vw);z-index:60;transform:translateX(-102%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+    body.nav-open aside{transform:none;visibility:visible;transition:transform .25s ease;box-shadow:12px 0 40px rgba(0,18,33,.3)}
+    .nav-bg{position:fixed;inset:0;background:rgba(0,18,33,.4);z-index:55}
+    body.nav-open .nav-bg{display:block}
+    aside > .brand{padding-right:44px}
+    .nav-close{display:inline-flex;position:absolute;top:calc(12px + env(safe-area-inset-top));right:8px;width:44px;height:44px;color:#cfe0ee}
+    .nav-close:hover{background:rgba(255,255,255,.08);color:#fff}
+    nav.side button{min-height:44px}
+    main{padding:12px 20px 28px;max-height:none;overflow:visible;min-width:0}
     #list{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
   }
+
 </style>
 </head>
 <body>
@@ -146,17 +154,18 @@
 
 <!-- APP -->
 <div id="app" class="shell hidden">
-  <aside>
+  <aside id="sidenav">
+    <button type="button" class="nav-close" id="navClose" aria-label="Recolher menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
     <div class="brand"><svg class="mark" viewBox="0 0 713 713" aria-hidden="true"><rect class="mk-bg" width="713" height="713"/><rect class="mk-fg" x="284" y="146" width="146" height="147"/><polygon class="mk-fg" points="284,323 430,398 430,608 292,608"/></svg><div><b>INOV HOLDING</b><span>Painel</span></div></div>
     <nav class="side" id="tabs">
       <button data-tab="applications" class="active">Candidaturas <span class="badge hidden" id="b-app">0</span></button>
       <button data-tab="messages">Mensagens <span class="badge hidden" id="b-msg">0</span></button>
       <button data-tab="account">Conta</button>
-      <button type="button" class="m-only" id="logout-m">Sair</button>
     </nav>
     <div class="foot">Sessão: <span id="who">—</span><br><a id="logout">Terminar sessão</a> · <a href="https://inovholding.com" target="_blank" rel="noopener">Ver site →</a></div>
   </aside>
-  <div class="brand m-brand m-only"><svg class="mark" viewBox="0 0 713 713" aria-hidden="true"><rect class="mk-bg" width="713" height="713"/><rect class="mk-fg" x="284" y="146" width="146" height="147"/><polygon class="mk-fg" points="284,323 430,398 430,608 292,608"/></svg><div><b>INOV HOLDING</b><span>Painel</span></div></div>
+  <div class="brand m-brand m-only"><svg class="mark" viewBox="0 0 713 713" aria-hidden="true"><rect class="mk-bg" width="713" height="713"/><rect class="mk-fg" x="284" y="146" width="146" height="147"/><polygon class="mk-fg" points="284,323 430,398 430,608 292,608"/></svg><div><b>INOV HOLDING</b><span>Painel</span></div><button type="button" class="nav-toggle" id="navOpen" aria-label="Abrir menu" aria-controls="sidenav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="badge hidden" id="b-all">0</span></button></div>
+  <div class="nav-bg" id="navBg"></div>
   <main id="view"></main>
 </div>
 
@@ -197,13 +206,19 @@ $('#loginForm').addEventListener('submit', async e=>{
     await boot();
   }catch(err){ $('#loginErr').textContent = err.message==='invalid_credentials' ? 'Credenciais inválidas.' : 'Erro ao entrar.'; }
 });
-const doLogout = async()=>{ await api('/admin/logout',{method:'POST'}); show('login'); };
-$('#logout').addEventListener('click', doLogout);
-$('#logout-m').addEventListener('click', doLogout);
+$('#logout').addEventListener('click', async()=>{ closeNav(); await api('/admin/logout',{method:'POST'}); show('login'); });
+
+/* Menu recolhível (telemóvel) */
+function openNav(){ document.body.classList.add('nav-open'); $('#navOpen').setAttribute('aria-expanded','true'); $('#navClose').focus(); }
+function closeNav(){ if(!document.body.classList.contains('nav-open')) return; document.body.classList.remove('nav-open'); $('#navOpen').setAttribute('aria-expanded','false'); }
+$('#navOpen').addEventListener('click', openNav);
+$('#navClose').addEventListener('click', ()=>{ closeNav(); $('#navOpen').focus(); });
+$('#navBg').addEventListener('click', closeNav);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeNav(); });
 
 /* ── Tabs ── */
 let TAB='applications';
-$('#tabs').addEventListener('click', e=>{ const b=e.target.closest('button[data-tab]'); if(!b) return; TAB=b.dataset.tab; [...$('#tabs').children].forEach(x=>x.classList.toggle('active',x===b)); renderTab(); });
+$('#tabs').addEventListener('click', e=>{ const b=e.target.closest('button[data-tab]'); if(!b) return; TAB=b.dataset.tab; [...$('#tabs').children].forEach(x=>x.classList.toggle('active',x===b)); closeNav(); renderTab(); });
 
 async function boot(){
   try{ const me = await api('/admin/me'); $('#who').textContent = me.email; show('app'); await refreshBadges(); renderTab(); }
@@ -216,6 +231,7 @@ async function refreshBadges(){
     const bm=$('#b-msg'), ba=$('#b-app');
     bm.textContent=s.unreadMessages; bm.classList.toggle('hidden', !s.unreadMessages);
     ba.textContent=s.unreadApplications; ba.classList.toggle('hidden', !s.unreadApplications);
+    const tot=(s.unreadMessages||0)+(s.unreadApplications||0), bt=$('#b-all'); bt.textContent=tot; bt.classList.toggle('hidden', !tot);
     STATE.stats=s;
   }catch{}
 }

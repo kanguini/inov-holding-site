@@ -607,10 +607,14 @@ header.home.has-cover .hero-cover::after{
     linear-gradient(0deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 22%);
 }
 .hero-inner,.hero-meta{position:relative;z-index:2}
+/* texto do topo no canto inferior esquerdo, sobre a imagem */
+header.home.has-cover{justify-content:flex-end;padding-bottom:clamp(3.5rem,11vh,7rem)}
 @media(max-width:920px){
   header.home.has-cover .hero-cover{display:block}
   header.home.has-cover .hero-cover::after{
-    background:linear-gradient(180deg,
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.92) 0, rgba(255,255,255,.6) 9%, rgba(255,255,255,0) 20%),
+      linear-gradient(0deg,
       rgba(255,255,255,.95) 0%,
       rgba(255,255,255,.90) 34%,
       rgba(255,255,255,.58) 56%,
@@ -1725,7 +1729,7 @@ function renderPositions(){
 }
 // Committed default hero cover — ships with the build, so it survives deploys
 // and the hero is never blank, even if an admin-uploaded image is missing.
-const HERO_FALLBACK = 'hero-cover.jpg';
+const HERO_FALLBACK = '/hero-cover.jpg';
 function decorateMedia(page){
   const hero = page.querySelector('header.home');
   if(hero){

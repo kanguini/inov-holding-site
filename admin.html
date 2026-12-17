@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#002F55; --navy-2:#0A4575; --cream:#FBFAF5; --ink:#1B2733;
@@ -121,8 +121,23 @@
   .detail select,.detail textarea{width:100%;font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink,#0b2238);margin:6px 0 8px}
   .detail label.lbl{display:block;margin-top:14px}
   .notes-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .cv-frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin:6px 0 8px;height:min(70vh,640px)}
-  .cv-frame iframe{display:block;width:100%;height:100%;border:0}
+  /* CV em PDF desenhado pelo pdf.js */
+  .cv-pages{display:flex;flex-direction:column;gap:14px;padding:16px;background:#eceae3;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+  .cv-pages:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+  .cv-pages .cv-preview__pagina{display:block;width:100%;height:auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  .cv-state{margin:0;padding:48px 0;text-align:center;color:var(--steel)}
+  .cv-note:empty{display:none}
+  .app-cv h3.lbl{margin:18px 0 0}
+  /* Ecrã largo: painel mais largo, CV à esquerda e dados à direita, cada um com a sua barra */
+  @media(min-width:1180px){
+    .drawer.wide{width:min(1280px,96vw)}
+    .drawer.wide .body{padding:0;overflow:hidden;display:flex}
+    .drawer.wide .app-split{display:grid;grid-template-columns:minmax(0,1fr) 380px;flex:1;min-height:0}
+    .drawer.wide .app-cv{grid-column:1;grid-row:1;overflow:auto;padding:18px 22px;background:#f4f2ec}
+    .drawer.wide .app-data{grid-column:2;grid-row:1;overflow:auto;padding:22px;border-left:1px solid var(--line)}
+    .drawer.wide .app-cv h3.lbl{margin-top:0}
+    .drawer.wide .cv-pages{border:0;background:transparent;padding:0}
+  }
   .cv-actions{display:flex;gap:8px;flex-wrap:wrap}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .field-group{border:1px solid var(--line);border-radius:10px;padding:6px 14px 14px;margin-top:14px;background:#fff}
@@ -181,7 +196,91 @@
     .drawer .foot > .btn:last-child{flex:1 1 auto;text-align:center}
   }
 
+  /* ═══ Identidade do site (inovholding.com) ═══
+     Inter em tudo, fundo branco com dourado, linhas finas, cantos rectos,
+     rótulos em maiúsculas espaçadas e botões de contorno de 1px, como no site. */
+  :root{ --tx:#10202E; --mut:#5a6672; --gold:#8C6B1E; --gold-soft:#C9A24A; --gold-light:#C9A227;
+         --pline:rgba(0,47,85,.13); --line:rgba(0,47,85,.13); --ink:#10202E; --steel:#5a6672; --accent:#C9A24A; }
+  body{font-family:'Inter',sans-serif;background:#fff;color:var(--tx)}
+  *:not(.dot){border-radius:0!important}
+  ::selection{background:var(--gold);color:#fff}
+  a{color:var(--navy)}
+  h1,h2,h3{color:var(--tx);font-weight:600;letter-spacing:-.02em}
+  .sec-label{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin:0 0 12px}
+  .sec-label::after{content:"";flex:0 0 60px;height:1px;background:var(--gold)}
+  .head{margin-bottom:28px}
+  .head h1{font-size:34px;line-height:1.1}
+  .head .sub{color:var(--mut);font-size:14px;margin-top:8px}
+
+  .btn{font-family:'Inter',sans-serif;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:12px 22px;background:var(--gold);border:1px solid var(--gold);color:#fff;transition:background .25s,color .25s,border-color .25s}
+  .btn:hover{background:transparent;color:var(--gold)}
+  .btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+  .btn.ghost:hover{background:var(--gold);color:#fff}
+  .btn.sm{font-size:11px;letter-spacing:.1em;padding:9px 14px}
+  .btn.danger{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+  .btn.danger:hover{background:var(--bad);color:#fff}
+  .nav-pn .btn[disabled]:hover{background:transparent;color:var(--gold)}
+
+  label,.detail .lbl{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  input,select,textarea,.filters input,.filters select,.detail select,.detail textarea{font-family:'Inter',sans-serif;border:1px solid var(--pline);background:#fff;color:var(--tx);padding:12px 14px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:none}
+  input::placeholder,textarea::placeholder{color:rgba(16,32,46,.4)}
+
+  /* Menu lateral: azul como as faixas escuras do site, com dourado claro */
+  aside{background:var(--navy)}
+  nav.side{gap:0}
+  nav.side button{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(251,250,245,.72);padding:13px 14px;border-left:2px solid transparent}
+  nav.side button:hover{background:rgba(255,255,255,.06);color:#fff}
+  nav.side button.active{background:rgba(255,255,255,.06);color:var(--gold-light);font-weight:600;border-left-color:var(--gold-light)}
+  nav.side .badge,nav.side button.active .badge,.nav-toggle .badge{background:var(--gold-light);color:var(--navy);font-size:11px;font-weight:700;letter-spacing:0;padding:1px 7px}
+  aside .foot{color:rgba(251,250,245,.6);border-top-color:rgba(251,250,245,.14)}
+
+  /* Lista: linhas finas, cabeçalhos em maiúsculas espaçadas */
+  table{background:transparent;border:0;border-top:1px solid var(--pline)}
+  th{background:transparent;font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--mut);padding:14px}
+  th,td{border-bottom:1px solid var(--pline);padding:16px 14px}
+  tr:last-child td{border-bottom:1px solid var(--pline)}
+  .rtable tbody tr:hover td{background:#fbf9f2}
+  .rowlink{color:var(--tx);font-size:15px;font-weight:500}
+  .rowlink:hover{color:var(--gold);text-decoration:none}
+  tr.unread .rowlink{font-weight:700}
+  .dot{background:var(--gold-soft)}
+  td a{color:var(--navy);text-decoration:none;border-bottom:1px solid currentColor}
+  td a:hover{color:var(--gold)}
+
+  /* Estados: etiquetas de contorno, como os botões do site */
+  .pill{font-size:10.5px;font-weight:600;letter-spacing:.12em;padding:4px 9px;background:transparent!important;border:1px solid currentColor}
+  .pill.st-por_analisar{color:var(--gold)}
+  .pill.st-em_analise{color:var(--navy)}
+  .pill.st-entrevista{color:#4a3a7a}
+  .pill.st-proposta{color:#7a5b16}
+  .pill.st-contratado{color:var(--ok)}
+  .pill.st-nao_seleccionado{color:var(--mut)}
+  .empty{background:#fff;border:1px solid var(--pline);color:var(--mut)}
+  .muted{color:var(--mut)}
+
+  /* Painel de detalhe e restantes superfícies */
+  .drawer{background:#fff;border-left:1px solid var(--pline);box-shadow:-24px 0 60px rgba(0,34,62,.12)}
+  .drawer header{border-bottom:1px solid var(--pline)}
+  .drawer header h2{font-size:22px}
+  .drawer .x{color:var(--tx)}
+  .drawer .x:hover{background:#fbf9f2;color:var(--gold)}
+  .drawer .foot{border-top:1px solid var(--pline)}
+  .drawer.wide .app-cv{background:#fbf9f2}
+  .drawer.wide .app-data{border-left:1px solid var(--pline)}
+  .detail a{color:var(--navy)}
+  .cv-pages{background:#f4f2ec;border-color:var(--pline)}
+  .login-card{border:1px solid var(--pline);box-shadow:none}
+  .toast{background:var(--tx)}
+  .field-group{border-color:var(--pline)}
+  @media(max-width:600px){
+    .head h1{font-size:28px}
+    .rtable{border-top:0}
+    .rtable tr{border:1px solid var(--pline);background:#fff}
+    .rtable td,.rtable tr:last-child td{border-bottom:0;padding:3px 0}
+  }
 </style>
+<script src="/pdfjs/cv-preview.js?v=6.5.438" defer></script>
 </head>
 <body>
 
@@ -314,13 +413,24 @@ function cvBlock(r){
   if(!r.cv) return '<p>Não enviado</p>';
   const btns = `<p class="cv-actions">${isPdf(r)?`<a class="btn ghost sm" href="${cvUrl(r,1)}" target="_blank" rel="noopener">Abrir em ecrã inteiro</a> `:''}<a class="btn ghost sm" href="${cvUrl(r)}">Descarregar CV</a></p>`;
   if(!isPdf(r)) return btns+'<p class="muted">Pré-visualização disponível só para PDF.</p>';
-  return `<div class="cv-frame"><iframe src="${cvUrl(r,1)}#navpanes=0&view=FitH" title="Pré-visualização do CV de ${esc(r.name)}"></iframe></div>`+btns;
+  // As páginas são desenhadas pelo pdf.js (startCvPreview), como no painel da KAVENTRIX.
+  return btns+`<div class="cv-pages" data-pdf="${cvUrl(r,1)}" tabindex="0" role="region" aria-label="CV de ${esc(r.name)}"><p class="cv-state">A carregar o CV…</p></div><p class="cv-note muted" aria-live="polite"></p>`;
+}
+function startCvPreview(){
+  const box=$('#drawerBody .cv-pages[data-pdf]'); if(!box) return;
+  const note=box.parentNode.querySelector('.cv-note');
+  const fail=()=>{ box.hidden=true; note.textContent='Não foi possível pré-visualizar este PDF. Use «Abrir em ecrã inteiro» ou «Descarregar CV».'; };
+  if(!window.inovPdfPreview) return fail();
+  window.inovPdfPreview(box, box.dataset.pdf, { maxPaginas: 20 })
+    .then(r=>{ if(r && !r.cancelado && r.mostradas < r.paginas) note.textContent=`Mostradas as primeiras ${r.mostradas} de ${r.paginas} páginas. Descarregue o CV para ver o resto.`; })
+    .catch(()=>{ if(document.contains(box)) fail(); });
 }
 
 /* ── Painel de detalhe (diálogo acessível) ── */
 let lastFocus=null, CURRENT=null;
 function openDrawer(title, bodyHtml, footHtml){
   if(!$('#drawer').classList.contains('open')) lastFocus=document.activeElement;
+  $('#drawer').classList.remove('wide');
   $('#drawerTitle').textContent=title; $('#drawerBody').innerHTML=bodyHtml; $('#drawerFoot').innerHTML=footHtml||'';
   $('#drawer').classList.add('open'); $('#drawerBg').classList.add('open'); $('#drawer').setAttribute('aria-hidden','false');
   $('#drawerBody').scrollTop=0; $('#drawerClose').focus();
@@ -368,7 +478,7 @@ function navFoot(ids, id){
 /* MESSAGES */
 let MSG=[], MF={q:'',only:''};
 async function renderMessages(v){
-  v.innerHTML=`<div class="head"><div><h1>Mensagens de contacto</h1><div class="sub" id="m-sub">Pedidos recebidos pelo formulário de contacto</div></div></div>
+  v.innerHTML=`<div class="head"><div><p class="sec-label">Contacto</p><h1>Mensagens de contacto</h1><div class="sub" id="m-sub">Pedidos recebidos pelo formulário de contacto</div></div></div>
     <div class="filters"><input type="search" id="mf-q" placeholder="Procurar por nome, e-mail ou organização" aria-label="Procurar mensagens" value="${esc(MF.q)}">
     <select id="mf-only" aria-label="Filtrar mensagens"><option value="">Todas</option><option value="unread" ${MF.only==='unread'?'selected':''}>Por ler</option></select></div><div id="list"></div>`;
   MSG = await api('/admin/messages');
@@ -408,7 +518,7 @@ async function openMessage(id){
 /* APPLICATIONS */
 let APPS=[], AF={q:'',pos:'',st:''};
 async function renderApplications(v){
-  v.innerHTML=`<div class="head"><div><h1>Candidaturas</h1><div class="sub" id="a-sub">Candidaturas submetidas na página de Carreiras</div></div></div>
+  v.innerHTML=`<div class="head"><div><p class="sec-label">Recrutamento</p><h1>Candidaturas</h1><div class="sub" id="a-sub">Candidaturas submetidas na página de Carreiras</div></div></div>
     <div class="filters"><input type="search" id="af-q" placeholder="Procurar por nome ou e-mail" aria-label="Procurar candidaturas" value="${esc(AF.q)}">
     <select id="af-pos" aria-label="Filtrar por vaga"></select><select id="af-st" aria-label="Filtrar por estado"></select></div><div id="list"></div>`;
   APPS = await api('/admin/applications');
@@ -437,7 +547,8 @@ function drawApplications(){
 async function openApplication(id){
   const r=APPS.find(x=>x.id===id); if(!r) return; CURRENT=id;
   const ids=appFiltered().map(x=>x.id), subj=(r.position&&r.position.trim()?'Candidatura a '+r.position:'A sua candidatura')+' | INOV HOLDING';
-  openDrawer(r.name, `<div class="detail">
+  const pdf = r.cv && isPdf(r);
+  const dados = `<div class="detail">
       <p class="lbl">Vaga</p><p>${esc(vaga(r))}</p>
       <label class="lbl" for="d-st">Estado</label><select id="d-st">${STATUS.map(([k,l])=>`<option value="${k}" ${stKey(r)===k?'selected':''}>${esc(l)}</option>`).join('')}</select>
       <p class="lbl">Contacto</p><p><a href="${esc(mailto(r.email,subj))}">${esc(r.email)}</a></p>
@@ -446,9 +557,12 @@ async function openApplication(id){
       <p class="lbl">Mensagem</p><p class="msg">${esc(r.message)}</p>
       <label class="lbl" for="d-notes">Notas internas</label><textarea id="d-notes" rows="4" placeholder="Impressões, entrevista, próximos passos. Só a equipa vê.">${esc(r.notes||'')}</textarea>
       <div class="notes-row"><span class="muted" id="d-notes-st" role="status"></span><button class="btn ghost sm" id="d-notes-save" disabled>Guardar notas</button></div>
-      <p class="lbl">CV</p>${cvBlock(r)}</div>`,
+      ${pdf?'':`<p class="lbl">CV</p>${cvBlock(r)}`}</div>`;
+  // Com CV em PDF: CV à esquerda e dados à direita, fixos enquanto se lê (ecrã largo); no telemóvel, dados primeiro.
+  openDrawer(r.name, pdf ? `<div class="app-split"><section class="app-data">${dados}</section><section class="app-cv"><h3 class="lbl">CV</h3>${cvBlock(r)}</section></div>` : dados,
     `<button class="btn danger" id="d-del">Apagar</button><span class="grow"></span>${ids.includes(id)?navFoot(ids,id):''}<a class="btn" href="${esc(mailto(r.email,subj))}">Responder por e-mail</a>`);
   $('#drawerFoot').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go&&openApplication(+b.dataset.go));
+  if(pdf){ $('#drawer').classList.add('wide'); requestAnimationFrame(startCvPreview); }
   $('#d-st').onchange=async e=>{
     const k=e.target.value;
     try{ await api('/admin/applications/'+r.id,{method:'PATCH',body:JSON.stringify({status:k})}); r.status=k; drawApplications(); toast('Estado: '+stLabel(k)); }
@@ -469,7 +583,7 @@ async function openApplication(id){
 
 /* ACCOUNT */
 function renderAccount(v){
-  v.innerHTML=`<div class="head"><div><h1>Conta</h1><div class="sub">Alterar a palavra-passe de acesso ao painel</div></div></div>
+  v.innerHTML=`<div class="head"><div><p class="sec-label">Acesso</p><h1>Conta</h1><div class="sub">Alterar a palavra-passe de acesso ao painel</div></div></div>
     <form class="field-group" style="max-width:420px" id="a-form">
       <label for="a-cur">Palavra-passe actual</label><input id="a-cur" type="password" autocomplete="current-password" required>
       <label for="a-new">Nova palavra-passe (mín. 8 caracteres)</label><input id="a-new" type="password" autocomplete="new-password" minlength="8" required>

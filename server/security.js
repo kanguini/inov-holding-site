@@ -10,7 +10,7 @@ export function securityHeaders(req, res, next) {
   // CSP com 'unsafe-inline' (o site usa <style>/<script> inline), mas a
   // restringir tudo o resto: sem objectos, sem enquadramento externo, e
   // recursos só da própria origem + Google Fonts. Reduz o alcance de um XSS.
-  res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'");
+  res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'");
   next();
 }
 

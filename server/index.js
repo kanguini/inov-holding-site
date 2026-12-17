@@ -98,6 +98,8 @@ if (PANEL_ONLY) {
   // Só o painel: admin.html (autónomo, CSS/JS em linha) + favicon.
   app.get(['/', '/admin.html'], (req, res) => res.redirect(302, '/admin'));
   app.get('/admin', (req, res) => { res.setHeader('Cache-Control', 'no-store'); res.sendFile(path.join(ROOT, 'admin.html')); });
+  // pdf.js para pré-visualizar os CV em PDF (desenha as páginas em canvas; funciona no telemóvel).
+  app.use('/pdfjs', express.static(path.join(ROOT, 'pdfjs'), { index: false, maxAge: '7d' }));
   app.get('/favicon.svg', (req, res) => res.sendFile(path.join(ROOT, 'favicon.svg')));
   app.use((req, res) => res.status(404).type('text/plain').send('Não encontrado'));
 }

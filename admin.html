@@ -27,7 +27,7 @@
   .btn.sm{padding:6px 12px;font-size:13px}
   .btn.danger{background:transparent;color:var(--bad);border:1px solid #e8c9cf}
   .btn.danger:hover{background:#fbeef0}
-  .hidden{display:none!important}
+  .hidden,[hidden]{display:none!important}
 
   /* Login */
   .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
@@ -139,6 +139,27 @@
     .drawer.wide .cv-pages{border:0;background:transparent;padding:0}
   }
   .cv-actions{display:flex;gap:8px;flex-wrap:wrap}
+  /* Favoritas, selecção e filtros de data */
+  .star{background:none;border:0;padding:4px;margin:-4px 2px -4px -4px;cursor:pointer;color:#b9b3a3;line-height:0;vertical-align:middle}
+  .star svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+  .star:hover{color:var(--gold)}
+  .star[aria-pressed="true"]{color:var(--gold)}
+  .star[aria-pressed="true"] svg{fill:currentColor}
+  .star:focus-visible,.sel input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  td.sel,th.sel{width:36px;padding-right:0}
+  .sel input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--navy);cursor:pointer}
+  .cand{display:flex;align-items:flex-start;gap:4px}
+  .filters .btn.ghost.sm{align-self:stretch;display:inline-flex;align-items:center;gap:6px}
+  .filters .btn.ghost.sm .star-ico svg{fill:currentColor;stroke:none}
+  .filters .btn[aria-pressed="true"]{background:var(--gold);color:#fff}
+  .filters .dates{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .filters .dates label{margin:0}
+  .filters .dates input{flex:0 1 auto;width:auto}
+  .filters .clear{background:none;border:0;color:var(--navy);text-decoration:underline;font-size:13px;padding:0 4px;cursor:pointer}
+  .bulk{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 14px;margin:0 0 12px;border:1px solid var(--pline);background:#fbf9f2}
+  .bulk .grow{flex:1}
+  .fav-row{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+  .fav-row .star{margin:0}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .field-group{border:1px solid var(--line);border-radius:10px;padding:6px 14px 14px;margin-top:14px;background:#fff}
   .field-group > .gl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-top:12px}
@@ -278,6 +299,11 @@
     .rtable{border-top:0}
     .rtable tr{border:1px solid var(--pline);background:#fff}
     .rtable td,.rtable tr:last-child td{border-bottom:0;padding:3px 0}
+    .rtable tr{position:relative}
+    .rtable td.sel{position:absolute;top:12px;right:14px;width:auto;padding:0}
+    .rtable td .cand{padding-right:30px}
+    .filters .dates,.filters .dates input{flex:1 1 100%}
+    .filters .btn.ghost.sm{flex:1 1 auto;justify-content:center;min-height:44px}
   }
 </style>
 <script src="/pdfjs/cv-preview.js?v=6.5.438" defer></script>
@@ -411,7 +437,7 @@ const isPdf = r => /\.pdf$/i.test(String(r.cv||''));
 /* Pré-visualização do CV no detalhe (só PDF; CVs antigos noutro formato só se descarregam). */
 function cvBlock(r){
   if(!r.cv) return '<p>Não enviado</p>';
-  const btns = `<p class="cv-actions">${isPdf(r)?`<a class="btn ghost sm" href="${cvUrl(r,1)}" target="_blank" rel="noopener">Abrir em ecrã inteiro</a> `:''}<a class="btn ghost sm" href="${cvUrl(r)}">Descarregar CV</a></p>`;
+  const btns = `<p class="cv-actions"><a class="btn ghost sm" href="${cvUrl(r)}">Descarregar CV</a></p>`;
   if(!isPdf(r)) return btns+'<p class="muted">Pré-visualização disponível só para PDF.</p>';
   // As páginas são desenhadas pelo pdf.js (startCvPreview), como no painel da KAVENTRIX.
   return btns+`<div class="cv-pages" data-pdf="${cvUrl(r,1)}" tabindex="0" role="region" aria-label="CV de ${esc(r.name)}"><p class="cv-state">A carregar o CV…</p></div><p class="cv-note muted" aria-live="polite"></p>`;
@@ -419,7 +445,7 @@ function cvBlock(r){
 function startCvPreview(){
   const box=$('#drawerBody .cv-pages[data-pdf]'); if(!box) return;
   const note=box.parentNode.querySelector('.cv-note');
-  const fail=()=>{ box.hidden=true; note.textContent='Não foi possível pré-visualizar este PDF. Use «Abrir em ecrã inteiro» ou «Descarregar CV».'; };
+  const fail=()=>{ box.hidden=true; note.textContent='Não foi possível pré-visualizar este PDF. Use «Descarregar CV» para o abrir.'; };
   if(!window.inovPdfPreview) return fail();
   window.inovPdfPreview(box, box.dataset.pdf, { maxPaginas: 20 })
     .then(r=>{ if(r && !r.cancelado && r.mostradas < r.paginas) note.textContent=`Mostradas as primeiras ${r.mostradas} de ${r.paginas} páginas. Descarregue o CV para ver o resto.`; })
@@ -516,39 +542,97 @@ async function openMessage(id){
 }
 
 /* APPLICATIONS */
-let APPS=[], AF={q:'',pos:'',st:''};
+let APPS=[], AF={q:'',pos:'',st:'',fav:false,when:'',from:'',to:''}, SEL=new Set();
+const STAR_SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
+/* Dia (AAAA-MM-DD) na hora de Luanda, para filtrar pela data da candidatura. */
+function dayLuanda(d){ const p=partsLuanda(d); return p.year+'-'+p.month+'-'+p.day; }
+function addDays(day,n){ const d=new Date(day+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
 async function renderApplications(v){
   v.innerHTML=`<div class="head"><div><p class="sec-label">Recrutamento</p><h1>Candidaturas</h1><div class="sub" id="a-sub">Candidaturas submetidas na página de Carreiras</div></div></div>
     <div class="filters"><input type="search" id="af-q" placeholder="Procurar por nome ou e-mail" aria-label="Procurar candidaturas" value="${esc(AF.q)}">
-    <select id="af-pos" aria-label="Filtrar por vaga"></select><select id="af-st" aria-label="Filtrar por estado"></select></div><div id="list"></div>`;
+    <select id="af-pos" aria-label="Filtrar por vaga"></select><select id="af-st" aria-label="Filtrar por estado"></select>
+    <select id="af-when" aria-label="Filtrar por data da candidatura"><option value="">Qualquer data</option><option value="today">Hoje</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="range">Escolher datas…</option></select>
+    <span class="dates" id="af-dates" hidden><label for="af-from">De</label><input type="date" id="af-from"><label for="af-to">Até</label><input type="date" id="af-to"></span>
+    <button type="button" class="btn ghost sm" id="af-fav" aria-pressed="false"><span class="star-ico">${STAR_SVG}</span><span id="af-fav-l">Favoritas</span></button>
+    <button type="button" class="clear" id="af-clear" hidden>Limpar filtros</button></div>
+    <div class="bulk" id="bulk" hidden><span id="bulk-n" role="status"></span><span class="grow"></span><button type="button" class="btn ghost sm" id="bulk-none">Desmarcar</button><button type="button" class="btn danger sm" id="bulk-del">Eliminar seleccionadas</button></div>
+    <div id="list"></div>`;
   APPS = await api('/admin/applications');
   $('#af-q').addEventListener('input', e=>{ AF.q=e.target.value; drawApplications(); });
   $('#af-pos').addEventListener('change', e=>{ AF.pos=e.target.value; drawApplications(); });
   $('#af-st').addEventListener('change', e=>{ AF.st=e.target.value; drawApplications(); });
+  const w=$('#af-when'), fr=$('#af-from'), to=$('#af-to');
+  w.value=AF.when; fr.value=AF.from; to.value=AF.to; $('#af-dates').hidden = AF.when!=='range';
+  w.addEventListener('change', ()=>{ AF.when=w.value; $('#af-dates').hidden = AF.when!=='range'; if(AF.when==='range') fr.focus(); drawApplications(); });
+  fr.addEventListener('change', ()=>{ AF.from=fr.value; drawApplications(); });
+  to.addEventListener('change', ()=>{ AF.to=to.value; drawApplications(); });
+  $('#af-fav').addEventListener('click', ()=>{ AF.fav=!AF.fav; drawApplications(); });
+  $('#af-clear').addEventListener('click', ()=>{ AF={q:'',pos:'',st:'',fav:false,when:'',from:'',to:''}; renderApplications($('#view')); });
+  $('#bulk-none').addEventListener('click', ()=>{ SEL.clear(); drawApplications(); });
+  $('#bulk-del').addEventListener('click', deleteSelected);
   drawApplications();
 }
-function appFiltered(){ const q=AF.q.trim().toLowerCase(); return APPS.filter(r=>(!AF.pos||vaga(r)===AF.pos)&&(!AF.st||stKey(r)===AF.st)&&(!q||(r.name+' '+r.email).toLowerCase().includes(q))); }
+function dateRange(){
+  const today=dayLuanda(new Date());
+  if(AF.when==='today') return [today,today];
+  if(AF.when==='7') return [addDays(today,-6),today];
+  if(AF.when==='30') return [addDays(today,-29),today];
+  if(AF.when==='range') return [AF.from||'', AF.to||''];
+  return ['',''];
+}
+function appFiltered(){
+  const q=AF.q.trim().toLowerCase(), [de,ate]=dateRange();
+  return APPS.filter(r=>{
+    if(AF.pos && vaga(r)!==AF.pos) return false;
+    if(AF.st && stKey(r)!==AF.st) return false;
+    if(AF.fav && !+r.favorite) return false;
+    if(q && !(r.name+' '+r.email).toLowerCase().includes(q)) return false;
+    if(de||ate){ const d=toDate(r.created_at); if(!d) return false; const day=dayLuanda(d); if(de && day<de) return false; if(ate && day>ate) return false; }
+    return true;
+  });
+}
+async function toggleFav(r){
+  const v=+r.favorite?0:1;
+  try{ await api('/admin/applications/'+r.id,{method:'PATCH',body:JSON.stringify({favorite:v})}); r.favorite=v; drawApplications(); toast(v?'Marcada como favorita':'Retirada das favoritas'); return true; }
+  catch{ toast('Não foi possível alterar a favorita',true); return false; }
+}
+async function deleteSelected(){
+  const ids=[...SEL]; if(!ids.length) return;
+  if(!confirm(`Eliminar ${ids.length} ${ids.length===1?'candidatura':'candidaturas'}?\n\nOs CV também são apagados. Esta acção não pode ser desfeita.`)) return;
+  let ok=0;
+  for(const id of ids){ try{ await api('/admin/applications/'+id,{method:'DELETE'}); APPS=APPS.filter(x=>x.id!==id); SEL.delete(id); ok++; }catch{} }
+  drawApplications(); refreshBadges();
+  toast(ok===ids.length ? (ok===1?'Candidatura eliminada':ok+' candidaturas eliminadas') : `Eliminadas ${ok} de ${ids.length}. Tente de novo as restantes.`, ok!==ids.length);
+}
 function drawApplications(){
   const count=(f)=>APPS.filter(f).length;
   const vagas=[...new Set(APPS.map(vaga))].sort((a,b)=>a===SPONT?1:b===SPONT?-1:a.localeCompare(b,'pt'));
   if(AF.pos && !vagas.includes(AF.pos)) AF.pos='';
   $('#af-pos').innerHTML=`<option value="">Todas as vagas (${APPS.length})</option>`+vagas.map(p=>`<option value="${esc(p)}" ${AF.pos===p?'selected':''}>${esc(p)} (${count(r=>vaga(r)===p)})</option>`).join('');
   $('#af-st').innerHTML=`<option value="">Todos os estados</option>`+STATUS.map(([k,l])=>`<option value="${k}" ${AF.st===k?'selected':''}>${esc(l)} (${count(r=>stKey(r)===k)})</option>`).join('');
-  const rows=appFiltered(), unread=APPS.filter(r=>!r.is_read).length;
+  const rows=appFiltered(), unread=APPS.filter(r=>!r.is_read).length, favs=count(r=>+r.favorite);
+  for(const id of [...SEL]) if(!rows.some(r=>r.id===id)) SEL.delete(id);
+  $('#af-fav').setAttribute('aria-pressed', AF.fav?'true':'false'); $('#af-fav-l').textContent=`Favoritas (${favs})`;
+  $('#af-clear').hidden = !(AF.q||AF.pos||AF.st||AF.fav||AF.when);
+  $('#bulk').hidden = !SEL.size; $('#bulk-n').textContent = `${SEL.size} ${SEL.size===1?'seleccionada':'seleccionadas'}`;
   $('#a-sub').textContent = APPS.length ? `${APPS.length} ${APPS.length===1?'candidatura':'candidaturas'}${unread?` · ${unread} por ler`:''}` : 'Candidaturas submetidas na página de Carreiras';
   $('#list').innerHTML = !APPS.length ? `<div class="empty">Ainda não chegaram candidaturas. Quando alguém se candidatar na página de Carreiras do site, a candidatura aparece aqui.</div>`
     : !rows.length ? `<div class="empty">Nenhuma candidatura corresponde aos filtros.</div>`
-    : `<table class="rtable"><thead><tr><th>Candidato</th><th>Vaga</th><th>Estado</th><th>Recebida</th><th>CV</th></tr></thead><tbody>${
-      rows.map(r=>`<tr data-id="${r.id}" class="${r.is_read?'':'unread'}"><td><button type="button" class="rowlink" aria-label="Abrir candidatura de ${esc(r.name)}">${r.is_read?'':'<span class="dot" aria-hidden="true"></span>'}${esc(r.name)}</button><div class="muted">${esc(r.email)}</div></td>
+    : `<table class="rtable"><thead><tr><th class="sel"><input type="checkbox" id="sel-all" aria-label="Seleccionar todas as candidaturas da lista" ${rows.every(r=>SEL.has(r.id))?'checked':''}></th><th>Candidato</th><th>Vaga</th><th>Estado</th><th>Recebida</th><th>CV</th></tr></thead><tbody>${
+      rows.map(r=>`<tr data-id="${r.id}" class="${r.is_read?'':'unread'}"><td class="sel"><input type="checkbox" data-sel="${r.id}" aria-label="Seleccionar candidatura de ${esc(r.name)}" ${SEL.has(r.id)?'checked':''}></td><td><div class="cand"><button type="button" class="star" data-fav="${r.id}" aria-pressed="${+r.favorite?'true':'false'}" aria-label="Favorita: ${esc(r.name)}" title="${+r.favorite?'Retirar das favoritas':'Marcar como favorita'}">${STAR_SVG}</button><div><button type="button" class="rowlink" aria-label="Abrir candidatura de ${esc(r.name)}">${r.is_read?'':'<span class="dot" aria-hidden="true"></span>'}${esc(r.name)}</button><div class="muted">${esc(r.email)}</div></div></div></td>
       <td data-label="Vaga">${esc(vaga(r))}</td><td data-label="Estado">${pill(stKey(r))}</td><td data-label="Recebida" class="nowrap">${esc(when(r.created_at))}</td>
-      <td data-label="CV" class="nowrap">${r.cv?(isPdf(r)?`<a href="${cvUrl(r,1)}" target="_blank" rel="noopener" aria-label="Abrir CV de ${esc(r.name)}">Abrir</a> · `:'')+`<a href="${cvUrl(r)}" aria-label="Descarregar CV de ${esc(r.name)}">Descarregar</a>`:'<span class="muted">Sem CV</span>'}</td></tr>`).join('')}</tbody></table>`;
+      <td data-label="CV" class="nowrap">${r.cv?`<a href="${cvUrl(r)}" aria-label="Descarregar CV de ${esc(r.name)}">Descarregar</a>`:'<span class="muted">Sem CV</span>'}</td></tr>`).join('')}</tbody></table>`;
   wireRows($('#list'), openApplication);
+  $('#list').querySelectorAll('[data-fav]').forEach(b=>b.addEventListener('click', async()=>{ const r=APPS.find(x=>x.id===+b.dataset.fav); if(r && await toggleFav(r)) $(`[data-fav="${r.id}"]`)?.focus(); }));
+  $('#list').querySelectorAll('[data-sel]').forEach(c=>c.addEventListener('change', ()=>{ const id=+c.dataset.sel; c.checked?SEL.add(id):SEL.delete(id); drawApplications(); $(`[data-sel="${id}"]`)?.focus(); }));
+  const all=$('#sel-all'); if(all) all.addEventListener('change', ()=>{ rows.forEach(r=>all.checked?SEL.add(r.id):SEL.delete(r.id)); drawApplications(); $('#sel-all')?.focus(); });
 }
 async function openApplication(id){
   const r=APPS.find(x=>x.id===id); if(!r) return; CURRENT=id;
   const ids=appFiltered().map(x=>x.id), subj=(r.position&&r.position.trim()?'Candidatura a '+r.position:'A sua candidatura')+' | INOV HOLDING';
   const pdf = r.cv && isPdf(r);
   const dados = `<div class="detail">
+      <div class="fav-row"><button type="button" class="star" id="d-fav" aria-pressed="${+r.favorite?'true':'false'}">${STAR_SVG}</button><label for="d-fav" class="muted" style="margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--mut)" id="d-fav-l">${+r.favorite?'Favorita':'Marcar como favorita'}</label></div>
       <p class="lbl">Vaga</p><p>${esc(vaga(r))}</p>
       <label class="lbl" for="d-st">Estado</label><select id="d-st">${STATUS.map(([k,l])=>`<option value="${k}" ${stKey(r)===k?'selected':''}>${esc(l)}</option>`).join('')}</select>
       <p class="lbl">Contacto</p><p><a href="${esc(mailto(r.email,subj))}">${esc(r.email)}</a></p>
@@ -560,7 +644,7 @@ async function openApplication(id){
       ${pdf?'':`<p class="lbl">CV</p>${cvBlock(r)}`}</div>`;
   // Com CV em PDF: CV à esquerda e dados à direita, fixos enquanto se lê (ecrã largo); no telemóvel, dados primeiro.
   openDrawer(r.name, pdf ? `<div class="app-split"><section class="app-data">${dados}</section><section class="app-cv"><h3 class="lbl">CV</h3>${cvBlock(r)}</section></div>` : dados,
-    `<button class="btn danger" id="d-del">Apagar</button><span class="grow"></span>${ids.includes(id)?navFoot(ids,id):''}<a class="btn" href="${esc(mailto(r.email,subj))}">Responder por e-mail</a>`);
+    `<button class="btn danger" id="d-del">Eliminar</button><span class="grow"></span>${ids.includes(id)?navFoot(ids,id):''}<a class="btn" href="${esc(mailto(r.email,subj))}">Responder por e-mail</a>`);
   $('#drawerFoot').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go&&openApplication(+b.dataset.go));
   if(pdf){ $('#drawer').classList.add('wide'); requestAnimationFrame(startCvPreview); }
   $('#d-st').onchange=async e=>{
@@ -568,6 +652,7 @@ async function openApplication(id){
     try{ await api('/admin/applications/'+r.id,{method:'PATCH',body:JSON.stringify({status:k})}); r.status=k; drawApplications(); toast('Estado: '+stLabel(k)); }
     catch{ e.target.value=stKey(r); toast('Não foi possível mudar o estado',true); }
   };
+  $('#d-fav').onclick=async()=>{ if(await toggleFav(r)){ $('#d-fav').setAttribute('aria-pressed',+r.favorite?'true':'false'); $('#d-fav-l').textContent=+r.favorite?'Favorita':'Marcar como favorita'; } };
   const ta=$('#d-notes'), sv=$('#d-notes-save');
   ta.oninput=()=>{ sv.disabled = ta.value===(r.notes||''); $('#d-notes-st').textContent = sv.disabled?'':'Alterações por guardar'; };
   sv.onclick=async()=>{
@@ -575,8 +660,8 @@ async function openApplication(id){
     catch{ toast('Não foi possível guardar as notas',true); }
   };
   $('#d-del').onclick=async()=>{
-    if(!confirm(`Apagar a candidatura de ${r.name}?\n\nO CV também é apagado. Esta acção não pode ser desfeita.`)) return;
-    try{ await api('/admin/applications/'+r.id,{method:'DELETE'}); APPS=APPS.filter(x=>x.id!==r.id); closeDrawer(); drawApplications(); refreshBadges(); toast('Candidatura apagada'); }catch{ toast('Não foi possível apagar',true); }
+    if(!confirm(`Eliminar a candidatura de ${r.name}?\n\nO CV também é apagado. Esta acção não pode ser desfeita.`)) return;
+    try{ await api('/admin/applications/'+r.id,{method:'DELETE'}); APPS=APPS.filter(x=>x.id!==r.id); SEL.delete(r.id); closeDrawer(); drawApplications(); refreshBadges(); toast('Candidatura eliminada'); }catch{ toast('Não foi possível eliminar',true); }
   };
   if(!r.is_read){ try{ await api('/admin/applications/'+r.id,{method:'PATCH',body:JSON.stringify({is_read:1})}); r.is_read=1; drawApplications(); refreshBadges(); }catch{} }
 }

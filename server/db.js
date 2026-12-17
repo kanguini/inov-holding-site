@@ -166,6 +166,7 @@ async function migrate() {
   // Triagem de candidaturas no painel (estado + notas internas).
   await addColumnIfMissing('applications', 'status', "VARCHAR(20) DEFAULT 'por_analisar'");
   await addColumnIfMissing('applications', 'notes', 'TEXT');
+  await addColumnIfMissing('applications', 'favorite', 'TINYINT DEFAULT 0');
 }
 
 // Adds a column only when it is missing — safe to run on every boot, on a

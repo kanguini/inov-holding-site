@@ -219,11 +219,12 @@ router.get('/applications', async (req, res) => {
 // Estados de triagem aceites (o painel mostra-os em português).
 const APP_STATUS = ['por_analisar', 'em_analise', 'entrevista', 'proposta', 'contratado', 'nao_seleccionado'];
 
-// Só actualiza os campos enviados (lida, estado, notas).
+// Só actualiza os campos enviados (lida, favorita, estado, notas).
 router.patch('/applications/:id', async (req, res) => {
   const b = req.body || {};
   const sets = [], vals = [];
   if ('is_read' in b) { sets.push('is_read=?'); vals.push(b.is_read ? 1 : 0); }
+  if ('favorite' in b) { sets.push('favorite=?'); vals.push(b.favorite ? 1 : 0); }
   if ('status' in b) {
     if (!APP_STATUS.includes(b.status)) return res.status(400).json({ error: 'invalid_status' });
     sets.push('status=?'); vals.push(b.status);

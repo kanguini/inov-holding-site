@@ -72,7 +72,7 @@ router.post('/messages', formLimit, uploadNone, async (req, res) => {
   }
 });
 
-// Job application (optional CV file upload).
+// Job application: CV em PDF obrigatório; uma só candidatura por e-mail e vaga.
 router.post('/applications', formLimit, (req, res) => {
   uploadCv.single('cv')(req, res, async (uploadErr) => {
     if (uploadErr) {
@@ -88,11 +88,20 @@ router.post('/applications', formLimit, (req, res) => {
       const email = clean(b.email, 200);
       const message = clean(b.message, 5000);
       if (!name || !isEmail(email) || !message) { discard(); return res.status(400).json({ error: 'invalid_input' }); }
-      if (req.file && !isPdfFile(req.file.path)) { discard(); return res.status(400).json({ error: 'invalid_file_type' }); }
-      const cv = req.file ? req.file.filename : null; // nome na pasta privada CV_DIR
+      if (!req.file) return res.status(400).json({ error: 'cv_required' });
+      if (!isPdfFile(req.file.path)) { discard(); return res.status(400).json({ error: 'invalid_file_type' }); }
+      // A mesma vaga tem um título em inglês e outro em português: o site envia os dois.
+      const position = clean(b.position, 300);
+      const titulos = [...new Set([position, clean(b.position_alt, 300)].map(t => t.toLowerCase()))];
+      const repetida = await q(
+        `SELECT id FROM applications WHERE LOWER(TRIM(email)) = ? AND LOWER(TRIM(COALESCE(position, ''))) IN (${titulos.map(() => '?').join(',')}) LIMIT 1`,
+        [email.toLowerCase(), ...titulos]
+      );
+      if (repetida.length) { discard(); return res.status(409).json({ error: 'duplicate_application' }); }
+      const cv = req.file.filename; // nome na pasta privada CV_DIR
       await q(
         'INSERT INTO applications (name, email, position, link, message, cv) VALUES (?,?,?,?,?,?)',
-        [name, email, clean(b.position, 300), clean(b.link, 500), message, cv]
+        [name, email, position, clean(b.link, 500), message, cv]
       );
       notify(`Nova candidatura: ${clean(b.position, 300) || 'candidatura espontânea'} (${name})`, [
         'Chegou uma nova candidatura pela página de Carreiras de inovholding.com.',
@@ -101,7 +110,7 @@ router.post('/applications', formLimit, (req, res) => {
         `E-mail: ${email}`,
         `Vaga: ${ou(clean(b.position, 300)) === '(não indicado)' ? 'candidatura espontânea' : clean(b.position, 300)}`,
         `Portefólio / LinkedIn: ${ou(clean(b.link, 500))}`,
-        `CV: ${cv ? 'enviado (descarregue no painel)' : 'não enviado'}`,
+        'CV: enviado (veja no painel)',
         '',
         message,
         '',

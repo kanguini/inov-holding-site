@@ -139,9 +139,10 @@ if ($nome === '' || $mensagem === '') responder(false, 'campos');
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) responder(false, 'email');
 if (empty($_POST['consent'])) responder(false, 'consentimento');
 
-// CV (só nas candidaturas, opcional)
+// CV (só nas candidaturas, obrigatório e em PDF)
 $anexo = null;
-if ($tipo === 'application' && !empty($_FILES['cv']) && ($_FILES['cv']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+if ($tipo === 'application' && (empty($_FILES['cv']) || ($_FILES['cv']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE)) responder(false, 'cv-obrigatorio');
+if ($tipo === 'application') {
     $f = $_FILES['cv'];
     if ($f['error'] !== UPLOAD_ERR_OK || $f['size'] > CV_MAX) responder(false, 'cv-tamanho');
     $ext = strtolower(pathinfo((string)$f['name'], PATHINFO_EXTENSION));
